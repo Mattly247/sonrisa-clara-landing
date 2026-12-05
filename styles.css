@@ -390,3 +390,74 @@ footer {
     display: flex;
   }
 }
+
+/* ==================== RESEÑAS ==================== */
+#resenas,
+#faq {
+  padding: 64px 20px;
+}
+
+.contenedor {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.grid-resenas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.tarjeta-resena {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.estrellas {
+  color: #f59e0b;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+.cita {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.autor {
+  margin: 0;
+  font-size: 0.92rem;
+  opacity: 0.85;
+}
+
+/* ==================== FAQ ==================== */
+.lista-faq {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.item-faq {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 14px 18px;
+}
+
+.item-faq summary {
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+
+.item-faq p {
+  margin: 10px 0 0;
+  line-height: 1.55;
+}
