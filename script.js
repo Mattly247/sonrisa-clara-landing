@@ -1,4 +1,3 @@
-// 1. Fuente única de datos
 const TELEFONO_WHATSAPP = "51999999999";
 
 const SERVICIOS = [
@@ -28,7 +27,6 @@ const SERVICIOS = [
   }
 ];
 
-// Referencias del DOM
 const contenedorServicios = document.getElementById("contenedor-servicios");
 const selectServicio = document.getElementById("select-servicio");
 const btnMenu = document.getElementById("btn-menu");
@@ -42,12 +40,13 @@ const errorNombre = document.getElementById("error-nombre");
 const errorServicio = document.getElementById("error-servicio");
 const btnCitaHero = document.getElementById("btnCita");
 const toastEl = document.getElementById("toast");
+const contenedorMapa = document.getElementById("contenedor-mapa");
+const btnCargarMapa = document.getElementById("btn-cargar-mapa");
 
 let servicioSeleccionadoActual = "";
 let ultimoElementoEnfocado = null;
 let timeoutToast = null;
 
-// Utilidad de notificación sin bloquear el hilo
 function mostrarToast(mensaje) {
   if (!toastEl) return;
   toastEl.textContent = mensaje;
@@ -59,7 +58,6 @@ function mostrarToast(mensaje) {
   }, 3000);
 }
 
-// 2. Renderizar tarjetas accesibles y poblar <select>
 function renderizarServicios() {
   if (!contenedorServicios || !selectServicio) return;
 
@@ -97,7 +95,6 @@ function renderizarServicios() {
 
 renderizarServicios();
 
-// 3. Lógica del Menú Móvil
 function cerrarMenuMovil() {
   if (!navPrincipal || !btnMenu) return;
   navPrincipal.classList.remove("activo");
@@ -115,7 +112,6 @@ if (btnMenu && navPrincipal) {
   });
 }
 
-// 4. Lógica de la Ventana Emergente (Modal)
 function abrirModal(indice, disparador) {
   if (!modal || !btnCerrarModal) return;
 
@@ -196,7 +192,6 @@ if (btnElegirServicio) {
   });
 }
 
-// 5. WhatsApp y validación del formulario
 function abrirWhatsApp(mensaje) {
   const url = `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
   const ventana = window.open(url, "_blank", "noopener,noreferrer");
@@ -282,5 +277,17 @@ if (formCita) {
 
     const mensajePersonalizado = `Hola, soy ${nombre} y quisiera agendar una cita para ${servicio} en Clínica Dental Sonrisa Clara.`;
     abrirWhatsApp(mensajePersonalizado);
+  });
+}
+
+if (contenedorMapa && btnCargarMapa) {
+  btnCargarMapa.addEventListener("click", () => {
+    const iframe = document.createElement("iframe");
+    iframe.src = "https://www.google.com/maps?q=Av.+Javier+Prado+Este,+San+Isidro,+Lima&output=embed";
+    iframe.title = "Mapa de ubicación de Clínica Dental Sonrisa Clara en San Isidro, Lima";
+    iframe.loading = "lazy";
+    iframe.referrerPolicy = "no-referrer-when-downgrade";
+    iframe.allowFullscreen = true;
+    contenedorMapa.replaceChildren(iframe);
   });
 }
