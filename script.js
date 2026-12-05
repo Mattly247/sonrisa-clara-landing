@@ -61,6 +61,8 @@ function mostrarToast(mensaje) {
 
 // 2. Renderizar tarjetas accesibles y poblar <select>
 function renderizarServicios() {
+  if (!contenedorServicios || !selectServicio) return;
+
   const fragmentoTarjetas = document.createDocumentFragment();
   const fragmentoOpciones = document.createDocumentFragment();
 
@@ -97,21 +99,26 @@ renderizarServicios();
 
 // 3. Lógica del Menú Móvil
 function cerrarMenuMovil() {
+  if (!navPrincipal || !btnMenu) return;
   navPrincipal.classList.remove("activo");
   btnMenu.setAttribute("aria-expanded", "false");
 }
 
-btnMenu.addEventListener("click", () => {
-  const estaAbierto = navPrincipal.classList.toggle("activo");
-  btnMenu.setAttribute("aria-expanded", String(estaAbierto));
-});
+if (btnMenu && navPrincipal) {
+  btnMenu.addEventListener("click", () => {
+    const estaAbierto = navPrincipal.classList.toggle("activo");
+    btnMenu.setAttribute("aria-expanded", String(estaAbierto));
+  });
 
-navPrincipal.querySelectorAll("a").forEach((enlace) => {
-  enlace.addEventListener("click", cerrarMenuMovil);
-});
+  navPrincipal.querySelectorAll("a").forEach((enlace) => {
+    enlace.addEventListener("click", cerrarMenuMovil);
+  });
+}
 
 // 4. Lógica de la Ventana Emergente (Modal)
 function abrirModal(indice, disparador) {
+  if (!modal || !btnCerrarModal) return;
+
   const idx = Number(indice);
   const servicio = SERVICIOS[idx];
   if (!servicio) return;
@@ -119,10 +126,15 @@ function abrirModal(indice, disparador) {
   ultimoElementoEnfocado = disparador;
   servicioSeleccionadoActual = servicio.titulo;
 
-  document.getElementById("modal-titulo").textContent = servicio.titulo;
-  document.getElementById("modal-descripcion").textContent = servicio.descripcion;
-  document.getElementById("modal-precio").textContent = servicio.precio;
-  document.getElementById("modal-duracion").textContent = servicio.duracion;
+  const modalTitulo = document.getElementById("modal-titulo");
+  const modalDescripcion = document.getElementById("modal-descripcion");
+  const modalPrecio = document.getElementById("modal-precio");
+  const modalDuracion = document.getElementById("modal-duracion");
+
+  if (modalTitulo) modalTitulo.textContent = servicio.titulo;
+  if (modalDescripcion) modalDescripcion.textContent = servicio.descripcion;
+  if (modalPrecio) modalPrecio.textContent = servicio.precio;
+  if (modalDuracion) modalDuracion.textContent = servicio.duracion;
 
   modal.classList.remove("oculto");
   modal.setAttribute("aria-hidden", "false");
@@ -130,6 +142,7 @@ function abrirModal(indice, disparador) {
 }
 
 function cerrarModal() {
+  if (!modal) return;
   modal.classList.add("oculto");
   modal.setAttribute("aria-hidden", "true");
 
@@ -139,40 +152,49 @@ function cerrarModal() {
   }
 }
 
-contenedorServicios.addEventListener("click", (evento) => {
-  const tarjeta = evento.target.closest(".tarjeta");
-  if (!tarjeta) return;
-  abrirModal(tarjeta.dataset.indice, tarjeta);
-});
+if (contenedorServicios) {
+  contenedorServicios.addEventListener("click", (evento) => {
+    const tarjeta = evento.target.closest(".tarjeta");
+    if (!tarjeta) return;
+    abrirModal(tarjeta.dataset.indice, tarjeta);
+  });
+}
 
-btnCerrarModal.addEventListener("click", cerrarModal);
+if (btnCerrarModal) {
+  btnCerrarModal.addEventListener("click", cerrarModal);
+}
 
-modal.addEventListener("click", (evento) => {
-  if (evento.target === modal) {
-    cerrarModal();
-  }
-});
+if (modal) {
+  modal.addEventListener("click", (evento) => {
+    if (evento.target === modal) {
+      cerrarModal();
+    }
+  });
+}
 
 document.addEventListener("keydown", (evento) => {
   if (evento.key === "Escape") {
-    if (!modal.classList.contains("oculto")) {
+    if (modal && !modal.classList.contains("oculto")) {
       cerrarModal();
-    } else if (navPrincipal.classList.contains("activo")) {
+    } else if (navPrincipal && navPrincipal.classList.contains("activo")) {
       cerrarMenuMovil();
-      btnMenu.focus();
+      btnMenu?.focus();
     }
   }
 });
 
-btnElegirServicio.addEventListener("click", () => {
-  if (servicioSeleccionadoActual) {
-    selectServicio.value = servicioSeleccionadoActual;
-    limpiarError(selectServicio, errorServicio);
-  }
-  cerrarModal();
-  document.getElementById("contacto").scrollIntoView({ behavior: "smooth" });
-  inputNombre.focus();
-});
+if (btnElegirServicio) {
+  btnElegirServicio.addEventListener("click", () => {
+    const servicioElegido = servicioSeleccionadoActual || btnElegirServicio.dataset.servicio;
+    if (servicioElegido && selectServicio) {
+      selectServicio.value = servicioElegido;
+      limpiarError(selectServicio, errorServicio);
+    }
+    cerrarModal();
+    document.getElementById("contacto")?.scrollIntoView({ behavior: "smooth" });
+    inputNombre?.focus();
+  });
+}
 
 // 5. WhatsApp y validación del formulario
 function abrirWhatsApp(mensaje) {
@@ -188,77 +210,77 @@ function abrirWhatsApp(mensaje) {
 }
 
 function marcarError(campo, elementoError, mensaje) {
+  if (!campo) return;
   campo.classList.add("invalido");
   campo.setAttribute("aria-invalid", "true");
-  elementoError.textContent = mensaje;
+  if (elementoError) {
+    elementoError.textContent = mensaje;
+  }
 }
 
 function limpiarError(campo, elementoError) {
+  if (!campo) return;
   campo.classList.remove("invalido");
   campo.removeAttribute("aria-invalid");
-  elementoError.textContent = "";
+  if (elementoError) {
+    elementoError.textContent = "";
+  }
 }
 
-inputNombre.addEventListener("input", () => {
-  if (inputNombre.value.trim()) {
-    limpiarError(inputNombre, errorNombre);
-  }
-});
-
-selectServicio.addEventListener("change", () => {
-  if (selectServicio.value) {
-    limpiarError(selectServicio, errorServicio);
-  }
-});
-
-btnCitaHero.addEventListener("click", () => {
-  abrirWhatsApp("Hola, quisiera agendar una cita en Clínica Dental Sonrisa Clara.");
-});
-
-formCita.addEventListener("submit", (evento) => {
-  evento.preventDefault();
-
-  const nombre = inputNombre.value.trim();
-  const servicio = selectServicio.value;
-  let esValido = true;
-
-  if (!nombre) {
-    marcarError(inputNombre, errorNombre, "Por favor, ingresa tu nombre completo.");
-    esValido = false;
-  } else {
-    limpiarError(inputNombre, errorNombre);
-  }
-
-  if (!servicio) {
-    marcarError(selectServicio, errorServicio, "Selecciona un tratamiento para continuar.");
-    esValido = false;
-  } else {
-    limpiarError(selectServicio, errorServicio);
-  }
-
-  if (!esValido) {
-    if (!nombre) {
-      inputNombre.focus();
-    } else {
-      selectServicio.focus();
+if (inputNombre) {
+  inputNombre.addEventListener("input", () => {
+    if (inputNombre.value.trim()) {
+      limpiarError(inputNombre, errorNombre);
     }
-    return;
-  }
+  });
+}
 
-  const mensajePersonalizado = `Hola, soy ${nombre} y quisiera agendar una cita para ${servicio} en Clínica Dental Sonrisa Clara.`;
-  abrirWhatsApp(mensajePersonalizado);
-});
-
-
- if (btnElegirServicio && selectServicio) {
-  btnElegirServicio.addEventListener("click", () => {
-    const servicioElegido = servicioSeleccionadoActual || btnElegirServicio.dataset.servicio;
-    if (servicioElegido) {
-      selectServicio.value = servicioElegido;
+if (selectServicio) {
+  selectServicio.addEventListener("change", () => {
+    if (selectServicio.value) {
       limpiarError(selectServicio, errorServicio);
     }
-    cerrarModal();
-    document.getElementById("contacto").scrollIntoView({ behavior: "smooth" });
-    inputNombre.focus();
+  });
+}
+
+if (btnCitaHero) {
+  btnCitaHero.addEventListener("click", () => {
+    abrirWhatsApp("Hola, quisiera agendar una cita en Clínica Dental Sonrisa Clara.");
+  });
+}
+
+if (formCita) {
+  formCita.addEventListener("submit", (evento) => {
+    evento.preventDefault();
+
+    const nombre = inputNombre ? inputNombre.value.trim() : "";
+    const servicio = selectServicio ? selectServicio.value : "";
+    let esValido = true;
+
+    if (!nombre) {
+      marcarError(inputNombre, errorNombre, "Por favor, ingresa tu nombre completo.");
+      esValido = false;
+    } else {
+      limpiarError(inputNombre, errorNombre);
+    }
+
+    if (!servicio) {
+      marcarError(selectServicio, errorServicio, "Selecciona un tratamiento para continuar.");
+      esValido = false;
+    } else {
+      limpiarError(selectServicio, errorServicio);
+    }
+
+    if (!esValido) {
+      if (!nombre && inputNombre) {
+        inputNombre.focus();
+      } else if (selectServicio) {
+        selectServicio.focus();
+      }
+      return;
+    }
+
+    const mensajePersonalizado = `Hola, soy ${nombre} y quisiera agendar una cita para ${servicio} en Clínica Dental Sonrisa Clara.`;
+    abrirWhatsApp(mensajePersonalizado);
   });
 }
