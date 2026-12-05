@@ -542,3 +542,108 @@ footer {
     display: flex;
   }
 }
+
+/* ==================== UBICACIÓN Y BOTÓN WHATSAPP ==================== */
+#ubicacion {
+  background-color: var(--color-fondo);
+  border-top: 1px solid var(--color-borde);
+  padding: 72px 24px;
+}
+
+#ubicacion h2 {
+  font-size: clamp(1.65rem, 2.6vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-texto-oscuro);
+  margin: 0 0 8px;
+}
+
+#ubicacion > .contenedor > p {
+  color: var(--color-texto-muted);
+  margin: 0 0 28px;
+  max-width: 62ch;
+}
+
+.grid-ubicacion {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.info-ubicacion {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  padding: 24px;
+  box-shadow: var(--sombra-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.info-ubicacion h3 {
+  color: var(--color-texto-oscuro);
+  font-size: 1.25rem;
+}
+
+.info-ubicacion p {
+  color: var(--color-texto-muted);
+  font-size: 0.96rem;
+}
+
+.btn-mapa {
+  display: inline-block;
+  margin-top: auto;
+  align-self: flex-start;
+  background-color: var(--color-primario);
+  color: var(--color-superficie);
+  text-decoration: none;
+  padding: 11px 18px;
+  border-radius: var(--radio-sm);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background-color var(--transicion);
+}
+
+.btn-mapa:hover {
+  background-color: var(--color-primario-hover);
+}
+
+.mapa-caja {
+  border-radius: var(--radio-md);
+  overflow: hidden;
+  border: 1px solid var(--color-borde);
+  box-shadow: var(--sombra-sm);
+  min-height: 290px;
+  background-color: var(--color-superficie);
+}
+
+.mapa-caja iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 290px;
+  border: 0;
+  display: block;
+}
+
+.btn-whatsapp-flotante {
+  position: fixed;
+  right: 24px;
+  bottom: 84px;
+  z-index: 45;
+  background-color: #16a34a;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 12px 18px;
+  border-radius: 999px;
+  box-shadow: 0 12px 24px -8px rgba(22, 163, 74, 0.55);
+  transition: transform var(--transicion), background-color var(--transicion);
+}
+
+.btn-whatsapp-flotante:hover {
+  background-color: #15803d;
+  transform: translateY(-2px);
+}

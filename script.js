@@ -248,3 +248,17 @@ formCita.addEventListener("submit", (evento) => {
   const mensajePersonalizado = `Hola, soy ${nombre} y quisiera agendar una cita para ${servicio} en Clínica Dental Sonrisa Clara.`;
   abrirWhatsApp(mensajePersonalizado);
 });
+
+
+ if (btnElegirServicio && selectServicio) {
+  btnElegirServicio.addEventListener("click", () => {
+    const servicioElegido = servicioSeleccionadoActual || btnElegirServicio.dataset.servicio;
+    if (servicioElegido) {
+      selectServicio.value = servicioElegido;
+      limpiarError(selectServicio, errorServicio);
+    }
+    cerrarModal();
+    document.getElementById("contacto").scrollIntoView({ behavior: "smooth" });
+    inputNombre.focus();
+  });
+}
