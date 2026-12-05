@@ -1,5 +1,5 @@
 const TELEFONO_WHATSAPP = "51999999999";
-
+ 
 const SERVICIOS = [
   {
     titulo: "Limpieza Dental",
@@ -26,7 +26,7 @@ const SERVICIOS = [
     duracion: "Según diagnóstico"
   }
 ];
-
+ 
 const contenedorServicios = document.getElementById("contenedor-servicios");
 const selectServicio = document.getElementById("select-servicio");
 const btnMenu = document.getElementById("btn-menu");
@@ -40,112 +40,112 @@ const errorNombre = document.getElementById("error-nombre");
 const errorServicio = document.getElementById("error-servicio");
 const btnCitaHero = document.getElementById("btnCita");
 const toastEl = document.getElementById("toast");
-
+ 
 let servicioSeleccionadoActual = "";
 let ultimoElementoEnfocado = null;
 let timeoutToast = null;
-
+ 
 function mostrarToast(mensaje) {
   if (!toastEl) return;
   toastEl.textContent = mensaje;
   toastEl.classList.remove("oculto");
-
+ 
   clearTimeout(timeoutToast);
   timeoutToast = setTimeout(() => {
     toastEl.classList.add("oculto");
   }, 3000);
 }
-
+ 
 function renderizarServicios() {
   if (!contenedorServicios || !selectServicio) return;
-
+ 
   const fragmentoTarjetas = document.createDocumentFragment();
   const fragmentoOpciones = document.createDocumentFragment();
-
+ 
   SERVICIOS.forEach((servicio, indice) => {
     const tarjeta = document.createElement("button");
     tarjeta.type = "button";
     tarjeta.className = "tarjeta";
     tarjeta.dataset.indice = String(indice);
-
+ 
     const titulo = document.createElement("h3");
     titulo.textContent = servicio.titulo;
-
+ 
     const descripcion = document.createElement("p");
     descripcion.textContent = servicio.descripcion;
-
+ 
     const verMas = document.createElement("span");
     verMas.className = "ver-mas";
     verMas.textContent = "Ver precio y duración →";
-
+ 
     tarjeta.append(titulo, descripcion, verMas);
     fragmentoTarjetas.appendChild(tarjeta);
-
+ 
     const opcion = document.createElement("option");
     opcion.value = servicio.titulo;
     opcion.textContent = servicio.titulo;
     fragmentoOpciones.appendChild(opcion);
   });
-
+ 
   contenedorServicios.replaceChildren(fragmentoTarjetas);
   selectServicio.appendChild(fragmentoOpciones);
 }
-
+ 
 renderizarServicios();
-
+ 
 function cerrarMenuMovil() {
   if (!navPrincipal || !btnMenu) return;
   navPrincipal.classList.remove("activo");
   btnMenu.setAttribute("aria-expanded", "false");
 }
-
+ 
 if (btnMenu && navPrincipal) {
   btnMenu.addEventListener("click", () => {
     const estaAbierto = navPrincipal.classList.toggle("activo");
     btnMenu.setAttribute("aria-expanded", String(estaAbierto));
   });
-
+ 
   navPrincipal.querySelectorAll("a").forEach((enlace) => {
     enlace.addEventListener("click", cerrarMenuMovil);
   });
 }
-
+ 
 function abrirModal(indice, disparador) {
   if (!modal || !btnCerrarModal) return;
-
+ 
   const idx = Number(indice);
   const servicio = SERVICIOS[idx];
   if (!servicio) return;
-
+ 
   ultimoElementoEnfocado = disparador;
   servicioSeleccionadoActual = servicio.titulo;
-
+ 
   const modalTitulo = document.getElementById("modal-titulo");
   const modalDescripcion = document.getElementById("modal-descripcion");
   const modalPrecio = document.getElementById("modal-precio");
   const modalDuracion = document.getElementById("modal-duracion");
-
+ 
   if (modalTitulo) modalTitulo.textContent = servicio.titulo;
   if (modalDescripcion) modalDescripcion.textContent = servicio.descripcion;
   if (modalPrecio) modalPrecio.textContent = servicio.precio;
   if (modalDuracion) modalDuracion.textContent = servicio.duracion;
-
+ 
   modal.classList.remove("oculto");
   modal.setAttribute("aria-hidden", "false");
   btnCerrarModal.focus();
 }
-
+ 
 function cerrarModal() {
   if (!modal) return;
   modal.classList.add("oculto");
   modal.setAttribute("aria-hidden", "true");
-
+ 
   if (ultimoElementoEnfocado && typeof ultimoElementoEnfocado.focus === "function") {
     ultimoElementoEnfocado.focus();
     ultimoElementoEnfocado = null;
   }
 }
-
+ 
 if (contenedorServicios) {
   contenedorServicios.addEventListener("click", (evento) => {
     const tarjeta = evento.target.closest(".tarjeta");
@@ -153,11 +153,11 @@ if (contenedorServicios) {
     abrirModal(tarjeta.dataset.indice, tarjeta);
   });
 }
-
+ 
 if (btnCerrarModal) {
   btnCerrarModal.addEventListener("click", cerrarModal);
 }
-
+ 
 if (modal) {
   modal.addEventListener("click", (evento) => {
     if (evento.target === modal) {
@@ -165,7 +165,7 @@ if (modal) {
     }
   });
 }
-
+ 
 document.addEventListener("keydown", (evento) => {
   if (evento.key === "Escape") {
     if (modal && !modal.classList.contains("oculto")) {
@@ -176,7 +176,7 @@ document.addEventListener("keydown", (evento) => {
     }
   }
 });
-
+ 
 if (btnElegirServicio) {
   btnElegirServicio.addEventListener("click", () => {
     const servicioElegido = servicioSeleccionadoActual || btnElegirServicio.dataset.servicio;
@@ -189,19 +189,20 @@ if (btnElegirServicio) {
     inputNombre?.focus();
   });
 }
-
+ 
 function abrirWhatsApp(mensaje) {
   const url = `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
-  const ventana = window.open(url, "_blank", "noopener,noreferrer");
-
+  const ventana = window.open(url, "_blank");
+ 
   if (!ventana) {
     mostrarToast("Tu navegador bloqueó la ventana emergente. Permite popups para abrir WhatsApp.");
     return;
   }
-
+ 
+  ventana.opener = null;
   mostrarToast("Redirigiendo a WhatsApp...");
 }
-
+ 
 function marcarError(campo, elementoError, mensaje) {
   if (!campo) return;
   campo.classList.add("invalido");
@@ -210,7 +211,7 @@ function marcarError(campo, elementoError, mensaje) {
     elementoError.textContent = mensaje;
   }
 }
-
+ 
 function limpiarError(campo, elementoError) {
   if (!campo) return;
   campo.classList.remove("invalido");
@@ -219,7 +220,7 @@ function limpiarError(campo, elementoError) {
     elementoError.textContent = "";
   }
 }
-
+ 
 if (inputNombre) {
   inputNombre.addEventListener("input", () => {
     if (inputNombre.value.trim()) {
@@ -227,7 +228,7 @@ if (inputNombre) {
     }
   });
 }
-
+ 
 if (selectServicio) {
   selectServicio.addEventListener("change", () => {
     if (selectServicio.value) {
@@ -235,38 +236,38 @@ if (selectServicio) {
     }
   });
 }
-
+ 
 if (btnCitaHero) {
   btnCitaHero.addEventListener("click", () => {
     abrirWhatsApp("Hola, quisiera agendar una cita en Clínica Dental Sonrisa Clara.");
   });
 }
-
+ 
 if (formCita) {
   formCita.addEventListener("submit", (evento) => {
     evento.preventDefault();
-
+ 
     const nombre = inputNombre
       ? inputNombre.value.replace(/\s+/g, " ").trim().slice(0, 80)
       : "";
     const servicio = selectServicio ? selectServicio.value : "";
     const servicioValido = SERVICIOS.some((item) => item.titulo === servicio);
     let esValido = true;
-
+ 
     if (!nombre || nombre.length < 2) {
       marcarError(inputNombre, errorNombre, "Por favor, ingresa tu nombre completo.");
       esValido = false;
     } else {
       limpiarError(inputNombre, errorNombre);
     }
-
+ 
     if (!servicioValido) {
       marcarError(selectServicio, errorServicio, "Selecciona un tratamiento válido para continuar.");
       esValido = false;
     } else {
       limpiarError(selectServicio, errorServicio);
     }
-
+ 
     if (!esValido) {
       if ((!nombre || nombre.length < 2) && inputNombre) {
         inputNombre.focus();
@@ -275,8 +276,24 @@ if (formCita) {
       }
       return;
     }
-
+ 
     const mensajePersonalizado = `Hola, soy ${nombre} y quisiera agendar una cita para ${servicio} en Clínica Dental Sonrisa Clara.`;
     abrirWhatsApp(mensajePersonalizado);
   });
 }
+ 
+const contenedorMapa = document.getElementById("contenedor-mapa");
+const btnCargarMapa = document.getElementById("btn-cargar-mapa");
+ 
+if (contenedorMapa && btnCargarMapa) {
+  btnCargarMapa.addEventListener("click", () => {
+    const iframe = document.createElement("iframe");
+    iframe.src = "https://www.google.com/maps?q=Av.+Javier+Prado+Este,+San+Isidro,+Lima&output=embed";
+    iframe.title = "Mapa de ubicación de Clínica Dental Sonrisa Clara en San Isidro, Lima";
+    iframe.loading = "lazy";
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    iframe.allowFullscreen = true;
+    contenedorMapa.replaceChildren(iframe);
+  });
+}
+ 
