@@ -5,12 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Clínica Dental Sonrisa Clara | Odontología en San Isidro, Lima</title>
   <meta name="description" content="Clínica Dental Sonrisa Clara en San Isidro, Lima. Limpieza dental, ortodoncia, blanqueamiento e implantes con atención moderna y sin dolor.">
-
+ 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Clínica Dental Sonrisa Clara | Odontología Integral en Lima">
   <meta property="og:description" content="Reserva tu evaluación odontológica por WhatsApp. Especialistas en limpieza dental, ortodoncia, blanqueamiento e implantes.">
   <meta property="og:url" content="https://sonrisa-clara-landing.mathiaslazoeng.workers.dev/">
-
+  <meta property="og:image" content="https://sonrisa-clara-landing.mathiaslazoeng.workers.dev/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="robots" content="noindex, nofollow">
+ 
   <link rel="stylesheet" href="styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,6 +23,10 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230284c7'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='28' fill='%23ffffff'%3ESC%3C/text%3E%3C/svg%3E">
 </head>
 <body>
+  <div class="aviso-demo" role="note">
+    Sitio de demostración. La clínica, las reseñas y los datos son ficticios.
+  </div>
+ 
   <header>
     <a href="#inicio" class="marca">Sonrisa Clara</a>
     <button
@@ -39,25 +48,25 @@
       <a href="#contacto">Contacto</a>
     </nav>
   </header>
-
+ 
   <main>
     <section id="inicio" aria-labelledby="titulo-hero">
       <h1 id="titulo-hero">Tu mejor sonrisa en manos de especialistas</h1>
       <p>Atención odontológica integral en Lima con tecnología moderna y sin dolor.</p>
       <button type="button" id="btnCita">Reservar cita por WhatsApp</button>
     </section>
-
+ 
     <section id="servicios" aria-labelledby="titulo-servicios">
       <h2 id="titulo-servicios">Nuestros Servicios</h2>
       <div id="contenedor-servicios" class="grid-servicios"></div>
     </section>
-
+ 
     <section id="contacto" aria-labelledby="titulo-contacto">
       <h2 id="titulo-contacto">Agenda tu cita hoy</h2>
       <p>Completa tus datos y te atenderemos directo por WhatsApp.</p>
       <p><strong>Dirección:</strong> Av. Javier Prado Este 1234, San Isidro</p>
       <p><strong>Horario:</strong> Lunes a Sábado de 9:00 a.m. a 7:00 p.m.</p>
-
+ 
       <form id="form-cita" class="formulario-cita" novalidate>
         <div class="campo-grupo">
           <label for="input-nombre" class="sr-only">Nombre completo</label>
@@ -72,7 +81,7 @@
           >
           <span id="error-nombre" class="mensaje-error" role="alert" aria-live="polite"></span>
         </div>
-
+ 
         <div class="campo-grupo">
           <label for="select-servicio" class="sr-only">Tratamiento de interés</label>
           <select
@@ -84,29 +93,29 @@
           </select>
           <span id="error-servicio" class="mensaje-error" role="alert" aria-live="polite"></span>
         </div>
-
+ 
         <button type="submit">Reservar cita por WhatsApp</button>
       </form>
     </section>
-
+ 
     <section id="resenas" aria-labelledby="titulo-resenas">
       <div class="contenedor">
         <h2 id="titulo-resenas">Lo que dicen nuestros pacientes</h2>
         <p>Experiencias reales en ortodoncia, estética dental y atención preventiva.</p>
-
+ 
         <div class="grid-resenas">
           <article class="tarjeta-resena">
             <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
             <p class="cita">"Me explicaron cada paso de mi tratamiento con mucha paciencia y cero apuros. Desde la primera consulta sentí confianza."</p>
             <p class="autor"><strong>Camila Paredes</strong> · Ortodoncia</p>
           </article>
-
+ 
           <article class="tarjeta-resena">
             <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
             <p class="cita">"Tenía sensibilidad al frío y me daba miedo ir al odontólogo. La limpieza fue suave y el resultado quedó natural."</p>
             <p class="autor"><strong>Diego Huamán</strong> · Profilaxis y cuidado</p>
           </article>
-
+ 
           <article class="tarjeta-resena">
             <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
             <p class="cita">"Reservé por WhatsApp en minutos, me confirmaron el horario exacto y la atención fue puntual y muy profesional."</p>
@@ -115,28 +124,28 @@
         </div>
       </div>
     </section>
-
+ 
     <section id="faq" aria-labelledby="titulo-faq">
       <div class="contenedor">
         <h2 id="titulo-faq">Preguntas frecuentes</h2>
         <p>Resolvemos las dudas más comunes antes de agendar tu evaluación.</p>
-
+ 
         <div class="lista-faq">
           <details class="item-faq">
             <summary>¿Duele la evaluación o la limpieza dental?</summary>
             <p>No. La evaluación es indolora y la limpieza se adapta a tu nivel de sensibilidad para que estés cómodo en todo momento.</p>
           </details>
-
+ 
           <details class="item-faq">
             <summary>¿Cómo puedo separar una cita o consultar precios?</summary>
             <p>Puedes escribirnos directamente por el botón de WhatsApp o completar el formulario de contacto para coordinar un horario disponible.</p>
           </details>
-
+ 
           <details class="item-faq">
             <summary>¿Aceptan pagos por partes o transferencias?</summary>
             <p>Sí, contamos con facilidades según el plan de tratamiento y aceptamos transferencias, billeteras digitales y tarjetas.</p>
           </details>
-
+ 
           <details class="item-faq">
             <summary>¿Qué pasa si tengo una molestia o urgencia dental?</summary>
             <p>Indícalo al escribirnos para priorizar tu atención y revisarte lo antes posible.</p>
@@ -144,18 +153,18 @@
         </div>
       </div>
     </section>
-
+ 
     <section id="confianza" class="seccion">
       <div class="contenedor">
         <h2>Atención profesional y facilidades de pago</h2>
         <p class="subtitulo-seccion">Pensada para que te sientas seguro desde tu primera evaluación.</p>
-
+ 
         <div class="grid-confianza">
           <article class="tarjeta-confianza">
             <h3>Equipo odontológico</h3>
-            <p><strong>Dra. Valeria Mendoza</strong> — Cirujana Dentista (COP 48291), especialista en rehabilitación y estética dental con enfoque preventivo y mínimamente invasivo.</p>
+            <p><strong>Dra. Valeria Mendoza</strong> — Cirujana Dentista (COP 00000, ficticio), especialista en rehabilitación y estética dental con enfoque preventivo y mínimamente invasivo.</p>
           </article>
-
+ 
           <article class="tarjeta-confianza">
             <h3>Medios de pago</h3>
             <p>Aceptamos <strong>Yape</strong>, <strong>Plin</strong>, tarjetas de débito y crédito (Visa / Mastercard), transferencia bancaria y efectivo en consultorio.</p>
@@ -163,12 +172,12 @@
         </div>
       </div>
     </section>
-
+ 
     <section id="ubicacion" aria-labelledby="titulo-ubicacion">
       <div class="contenedor">
         <h2 id="titulo-ubicacion">Dónde nos encontramos</h2>
         <p>Visítanos en nuestra sede principal o escríbenos para coordinar tu evaluación.</p>
-
+ 
         <div class="grid-ubicacion">
           <div class="info-ubicacion">
             <h3>Clínica Dental Sonrisa Clara</h3>
@@ -184,21 +193,19 @@
               Abrir en Google Maps
             </a>
           </div>
-
+ 
           <div class="mapa-caja" id="contenedor-mapa">
-            <iframe
-              src="https://www.google.com/maps?q=Av.+Javier+Prado+Este,+San+Isidro,+Lima&output=embed"
-              title="Mapa de ubicación de Clínica Dental Sonrisa Clara en San Isidro, Lima"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              allowfullscreen
-            ></iframe>
+            <div class="mapa-fachada">
+              <p><strong>Av. Javier Prado Este, San Isidro, Lima</strong></p>
+              <p>Carga el mapa interactivo solo cuando lo necesites.</p>
+              <button type="button" id="btn-cargar-mapa">Cargar mapa interactivo</button>
+            </div>
           </div>
         </div>
       </div>
     </section>
   </main>
-
+ 
   <div
     id="modal-servicio"
     class="modal-fondo oculto"
@@ -218,13 +225,13 @@
       <button type="button" id="btn-elegir-servicio">Seleccionar este tratamiento</button>
     </div>
   </div>
-
+ 
   <div id="toast" class="toast oculto" role="status" aria-live="polite"></div>
-
+ 
   <footer>
-    <p>© 2026 Clínica Dental Sonrisa Clara. Todos los derechos reservados.</p>
+    <p>Proyecto de demostración · Diseño y desarrollo: <a href="https://github.com/Mattly247" target="_blank" rel="noopener noreferrer">Mathias Lazo</a></p>
   </footer>
-
+ 
   <a
     class="btn-whatsapp-flotante"
     href="https://wa.me/51999999999?text=Hola%2C%20quisiera%20consultar%20por%20una%20cita%20en%20Sonrisa%20Clara."
@@ -234,7 +241,7 @@
   >
     WhatsApp
   </a>
-
+ 
   <script src="script.js" defer></script>
 </body>
 </html>
