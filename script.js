@@ -248,26 +248,29 @@ if (formCita) {
   formCita.addEventListener("submit", (evento) => {
     evento.preventDefault();
 
-    const nombre = inputNombre ? inputNombre.value.trim() : "";
+    const nombre = inputNombre
+      ? inputNombre.value.replace(/\s+/g, " ").trim().slice(0, 80)
+      : "";
     const servicio = selectServicio ? selectServicio.value : "";
+    const servicioValido = SERVICIOS.some((item) => item.titulo === servicio);
     let esValido = true;
 
-    if (!nombre) {
+    if (!nombre || nombre.length < 2) {
       marcarError(inputNombre, errorNombre, "Por favor, ingresa tu nombre completo.");
       esValido = false;
     } else {
       limpiarError(inputNombre, errorNombre);
     }
 
-    if (!servicio) {
-      marcarError(selectServicio, errorServicio, "Selecciona un tratamiento para continuar.");
+    if (!servicioValido) {
+      marcarError(selectServicio, errorServicio, "Selecciona un tratamiento válido para continuar.");
       esValido = false;
     } else {
       limpiarError(selectServicio, errorServicio);
     }
 
     if (!esValido) {
-      if (!nombre && inputNombre) {
+      if ((!nombre || nombre.length < 2) && inputNombre) {
         inputNombre.focus();
       } else if (selectServicio) {
         selectServicio.focus();
