@@ -1,0 +1,250 @@
+// 1. Fuente única de datos
+const TELEFONO_WHATSAPP = "51999999999";
+
+const SERVICIOS = [
+  {
+    titulo: "Limpieza Dental",
+    descripcion: "Eliminación profunda de sarro y placa bacteriana con ultrasonido.",
+    precio: "S/ 120",
+    duracion: "45 minutos"
+  },
+  {
+    titulo: "Ortodoncia",
+    descripcion: "Brackets estéticos y alineadores invisibles personalizados.",
+    precio: "Desde S/ 180 / mes",
+    duracion: "Evaluación inicial de 40 min"
+  },
+  {
+    titulo: "Blanqueamiento",
+    descripcion: "Aclara varios tonos tu sonrisa de forma segura sin sensibilidad.",
+    precio: "S/ 280",
+    duracion: "1 hora"
+  },
+  {
+    titulo: "Implantes",
+    descripcion: "Recupera piezas dentales con titanio biocompatible de alta precisión.",
+    precio: "Desde S/ 1,400",
+    duracion: "Según diagnóstico"
+  }
+];
+
+// Referencias del DOM
+const contenedorServicios = document.getElementById("contenedor-servicios");
+const selectServicio = document.getElementById("select-servicio");
+const btnMenu = document.getElementById("btn-menu");
+const navPrincipal = document.getElementById("nav-principal");
+const modal = document.getElementById("modal-servicio");
+const btnCerrarModal = document.getElementById("btn-cerrar-modal");
+const btnElegirServicio = document.getElementById("btn-elegir-servicio");
+const formCita = document.getElementById("form-cita");
+const inputNombre = document.getElementById("input-nombre");
+const errorNombre = document.getElementById("error-nombre");
+const errorServicio = document.getElementById("error-servicio");
+const btnCitaHero = document.getElementById("btnCita");
+const toastEl = document.getElementById("toast");
+
+let servicioSeleccionadoActual = "";
+let ultimoElementoEnfocado = null;
+let timeoutToast = null;
+
+// Utilidad de notificación sin bloquear el hilo
+function mostrarToast(mensaje) {
+  if (!toastEl) return;
+  toastEl.textContent = mensaje;
+  toastEl.classList.remove("oculto");
+
+  clearTimeout(timeoutToast);
+  timeoutToast = setTimeout(() => {
+    toastEl.classList.add("oculto");
+  }, 3000);
+}
+
+// 2. Renderizar tarjetas accesibles y poblar <select>
+function renderizarServicios() {
+  const fragmentoTarjetas = document.createDocumentFragment();
+  const fragmentoOpciones = document.createDocumentFragment();
+
+  SERVICIOS.forEach((servicio, indice) => {
+    const tarjeta = document.createElement("button");
+    tarjeta.type = "button";
+    tarjeta.className = "tarjeta";
+    tarjeta.dataset.indice = String(indice);
+
+    const titulo = document.createElement("h3");
+    titulo.textContent = servicio.titulo;
+
+    const descripcion = document.createElement("p");
+    descripcion.textContent = servicio.descripcion;
+
+    const verMas = document.createElement("span");
+    verMas.className = "ver-mas";
+    verMas.textContent = "Ver precio y duración →";
+
+    tarjeta.append(titulo, descripcion, verMas);
+    fragmentoTarjetas.appendChild(tarjeta);
+
+    const opcion = document.createElement("option");
+    opcion.value = servicio.titulo;
+    opcion.textContent = servicio.titulo;
+    fragmentoOpciones.appendChild(opcion);
+  });
+
+  contenedorServicios.replaceChildren(fragmentoTarjetas);
+  selectServicio.appendChild(fragmentoOpciones);
+}
+
+renderizarServicios();
+
+// 3. Lógica del Menú Móvil
+function cerrarMenuMovil() {
+  navPrincipal.classList.remove("activo");
+  btnMenu.setAttribute("aria-expanded", "false");
+}
+
+btnMenu.addEventListener("click", () => {
+  const estaAbierto = navPrincipal.classList.toggle("activo");
+  btnMenu.setAttribute("aria-expanded", String(estaAbierto));
+});
+
+navPrincipal.querySelectorAll("a").forEach((enlace) => {
+  enlace.addEventListener("click", cerrarMenuMovil);
+});
+
+// 4. Lógica de la Ventana Emergente (Modal)
+function abrirModal(indice, disparador) {
+  const idx = Number(indice);
+  const servicio = SERVICIOS[idx];
+  if (!servicio) return;
+
+  ultimoElementoEnfocado = disparador;
+  servicioSeleccionadoActual = servicio.titulo;
+
+  document.getElementById("modal-titulo").textContent = servicio.titulo;
+  document.getElementById("modal-descripcion").textContent = servicio.descripcion;
+  document.getElementById("modal-precio").textContent = servicio.precio;
+  document.getElementById("modal-duracion").textContent = servicio.duracion;
+
+  modal.classList.remove("oculto");
+  modal.setAttribute("aria-hidden", "false");
+  btnCerrarModal.focus();
+}
+
+function cerrarModal() {
+  modal.classList.add("oculto");
+  modal.setAttribute("aria-hidden", "true");
+
+  if (ultimoElementoEnfocado && typeof ultimoElementoEnfocado.focus === "function") {
+    ultimoElementoEnfocado.focus();
+    ultimoElementoEnfocado = null;
+  }
+}
+
+contenedorServicios.addEventListener("click", (evento) => {
+  const tarjeta = evento.target.closest(".tarjeta");
+  if (!tarjeta) return;
+  abrirModal(tarjeta.dataset.indice, tarjeta);
+});
+
+btnCerrarModal.addEventListener("click", cerrarModal);
+
+modal.addEventListener("click", (evento) => {
+  if (evento.target === modal) {
+    cerrarModal();
+  }
+});
+
+document.addEventListener("keydown", (evento) => {
+  if (evento.key === "Escape") {
+    if (!modal.classList.contains("oculto")) {
+      cerrarModal();
+    } else if (navPrincipal.classList.contains("activo")) {
+      cerrarMenuMovil();
+      btnMenu.focus();
+    }
+  }
+});
+
+btnElegirServicio.addEventListener("click", () => {
+  if (servicioSeleccionadoActual) {
+    selectServicio.value = servicioSeleccionadoActual;
+    limpiarError(selectServicio, errorServicio);
+  }
+  cerrarModal();
+  document.getElementById("contacto").scrollIntoView({ behavior: "smooth" });
+  inputNombre.focus();
+});
+
+// 5. WhatsApp y validación del formulario
+function abrirWhatsApp(mensaje) {
+  const url = `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+  const ventana = window.open(url, "_blank", "noopener,noreferrer");
+
+  if (!ventana) {
+    mostrarToast("Tu navegador bloqueó la ventana emergente. Permite popups para abrir WhatsApp.");
+    return;
+  }
+
+  mostrarToast("Redirigiendo a WhatsApp...");
+}
+
+function marcarError(campo, elementoError, mensaje) {
+  campo.classList.add("invalido");
+  campo.setAttribute("aria-invalid", "true");
+  elementoError.textContent = mensaje;
+}
+
+function limpiarError(campo, elementoError) {
+  campo.classList.remove("invalido");
+  campo.removeAttribute("aria-invalid");
+  elementoError.textContent = "";
+}
+
+inputNombre.addEventListener("input", () => {
+  if (inputNombre.value.trim()) {
+    limpiarError(inputNombre, errorNombre);
+  }
+});
+
+selectServicio.addEventListener("change", () => {
+  if (selectServicio.value) {
+    limpiarError(selectServicio, errorServicio);
+  }
+});
+
+btnCitaHero.addEventListener("click", () => {
+  abrirWhatsApp("Hola, quisiera agendar una cita en Clínica Dental Sonrisa Clara.");
+});
+
+formCita.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+
+  const nombre = inputNombre.value.trim();
+  const servicio = selectServicio.value;
+  let esValido = true;
+
+  if (!nombre) {
+    marcarError(inputNombre, errorNombre, "Por favor, ingresa tu nombre completo.");
+    esValido = false;
+  } else {
+    limpiarError(inputNombre, errorNombre);
+  }
+
+  if (!servicio) {
+    marcarError(selectServicio, errorServicio, "Selecciona un tratamiento para continuar.");
+    esValido = false;
+  } else {
+    limpiarError(selectServicio, errorServicio);
+  }
+
+  if (!esValido) {
+    if (!nombre) {
+      inputNombre.focus();
+    } else {
+      selectServicio.focus();
+    }
+    return;
+  }
+
+  const mensajePersonalizado = `Hola, soy ${nombre} y quisiera agendar una cita para ${servicio} en Clínica Dental Sonrisa Clara.`;
+  abrirWhatsApp(mensajePersonalizado);
+});
