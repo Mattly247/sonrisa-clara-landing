@@ -40,8 +40,6 @@ const errorNombre = document.getElementById("error-nombre");
 const errorServicio = document.getElementById("error-servicio");
 const btnCitaHero = document.getElementById("btnCita");
 const toastEl = document.getElementById("toast");
-const contenedorMapa = document.getElementById("contenedor-mapa");
-const btnCargarMapa = document.getElementById("btn-cargar-mapa");
 
 let servicioSeleccionadoActual = "";
 let ultimoElementoEnfocado = null;
@@ -280,17 +278,5 @@ if (formCita) {
 
     const mensajePersonalizado = `Hola, soy ${nombre} y quisiera agendar una cita para ${servicio} en Clínica Dental Sonrisa Clara.`;
     abrirWhatsApp(mensajePersonalizado);
-  });
-}
-
-if (contenedorMapa && btnCargarMapa) {
-  btnCargarMapa.addEventListener("click", () => {
-    const iframe = document.createElement("iframe");
-    iframe.src = "https://www.google.com/maps?q=Av.+Javier+Prado+Este,+San+Isidro,+Lima&output=embed";
-    iframe.title = "Mapa de ubicación de Clínica Dental Sonrisa Clara en San Isidro, Lima";
-    iframe.loading = "lazy";
-    iframe.referrerPolicy = "no-referrer-when-downgrade";
-    iframe.allowFullscreen = true;
-    contenedorMapa.replaceChildren(iframe);
   });
 }
