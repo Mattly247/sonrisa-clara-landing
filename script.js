@@ -166,7 +166,28 @@ if (modal) {
   });
 }
  
+function atraparFocoEnModal(evento) {
+  if (evento.key !== "Tab" || !modal || modal.classList.contains("oculto")) return;
+ 
+  const enfocables = modal.querySelectorAll("button:not([disabled])");
+  if (enfocables.length === 0) return;
+ 
+  const primero = enfocables[0];
+  const ultimo = enfocables[enfocables.length - 1];
+  const dentroDelModal = modal.contains(document.activeElement);
+ 
+  if (evento.shiftKey && (document.activeElement === primero || !dentroDelModal)) {
+    evento.preventDefault();
+    ultimo.focus();
+  } else if (!evento.shiftKey && (document.activeElement === ultimo || !dentroDelModal)) {
+    evento.preventDefault();
+    primero.focus();
+  }
+}
+ 
 document.addEventListener("keydown", (evento) => {
+  atraparFocoEnModal(evento);
+ 
   if (evento.key === "Escape") {
     if (modal && !modal.classList.contains("oculto")) {
       cerrarModal();
