@@ -86,7 +86,8 @@ En el código: el contenido dinámico se escribe con `textContent` (sin `innerHT
 ├── fonts/            Fuentes woff2 y sus licencias
 ├── og-image.png      Imagen de vista previa para redes sociales
 ├── PRODUCT.md        Contexto del producto
-└── DESIGN.md         Sistema de diseño (colores, tipografía, componentes)
+├── DESIGN.md         Sistema de diseño (colores, tipografía, componentes)
+└── LICENSE           Términos de uso del código
 ```
 
 ## Ejecutarlo en local
@@ -103,6 +104,10 @@ Luego abre `http://localhost:8000`. (Abrir `index.html` con doble clic también 
 
 - Fuentes: [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif) y [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans), licencia SIL Open Font License (incluida en `fonts/`).
 - Fotos: imágenes de referencia de bancos de imágenes. Las personas que aparecen no son pacientes ni personal de la clínica.
+
+## Licencia
+
+© 2026 Mathias Lazo Yactayo. Todos los derechos reservados. Puedes ver el código para aprender o evaluar mi trabajo, pero no copiarlo, modificarlo ni usarlo comercialmente sin permiso. Las fuentes y fotos de terceros tienen sus propias licencias. Detalles en [LICENSE](LICENSE).
 
 ## Autor
 
