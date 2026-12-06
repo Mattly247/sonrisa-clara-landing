@@ -28,7 +28,8 @@ Restrained, with one dark anchor and one accent.
 - Services bento: Limpieza and Blanqueamiento small, Ortodoncia large navy feature, Implantes full-width tinted row. Each has serif name, duration, description, serif price and a pill "Reservar" that preselects the form.
 - Reviews: editorial on navy; one large serif pull quote, two smaller quotes between hairlines.
 - Team, FAQ: hairline lists, no boxes. Steps: serif italic numbers over a navy rule.
-- Map: facade with soft radial tint; Google iframe only after click.
+- Map: facade with soft radial tint; Google iframe only after click, with a note that Google may set cookies.
+- Privacy page (privacidad.html): same header (brand + theme button) and footer, single 720px reading column, serif headings. Linked from the footer, under the form and from the map facade.
 
 ## Motion
 - Focal moment: the hero photo wipes in from the right and the agenda card rises over it (once, on load).

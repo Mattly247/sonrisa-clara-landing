@@ -26,6 +26,7 @@ Una persona que busca dentista quiere saber cuánto cuesta un tratamiento antes 
 - **Modo claro y oscuro**: sigue la configuración del sistema y se puede cambiar con un botón; la elección se recuerda.
 - **Animaciones suaves al hacer scroll**, desactivadas si la persona prefiere reducir el movimiento.
 - **Menú móvil** con cierre por teclado (Escape).
+- **Aviso de privacidad** según la Ley N.° 29733: el sitio no usa cookies propias ni analítica, y el formulario no guarda datos (solo prepara el mensaje de WhatsApp).
 
 ## Stack
 
@@ -57,6 +58,7 @@ En el código: el contenido dinámico se escribe con `textContent` (sin `innerHT
 
 ```
 ├── index.html        Estructura y contenido
+├── privacidad.html   Aviso de privacidad
 ├── styles.css        Estilos, variables de diseño y modo oscuro
 ├── script.js         Servicios, formulario, WhatsApp, mapa, menú y tema
 ├── theme.js          Aplica el tema antes de pintar (evita el parpadeo)
