@@ -1,4 +1,7 @@
-const TELEFONO_WHATSAPP = "51999999999";
+const TELEFONO_WHATSAPP = "51933784849";
+
+/* Los mensajes llegan al WhatsApp del autor de la demo: el prefijo indica su origen */
+const PREFIJO_DEMO = "[Demo Sonrisa Clara] ";
 
 const SERVICIOS = [
   {
@@ -96,7 +99,7 @@ function mostrarToast(mensaje) {
 }
 
 function abrirWhatsApp(mensaje) {
-  const url = `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+  const url = `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(PREFIJO_DEMO + mensaje)}`;
   const ventana = window.open(url, "_blank");
 
   if (!ventana) {
@@ -419,5 +422,3 @@ if (btnTema) {
     if (!preferenciaGuardada()) aplicarTema(evento.matches ? "oscuro" : "claro");
   });
 }
-
-
