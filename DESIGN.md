@@ -9,7 +9,7 @@ Restrained, with one dark anchor and one accent.
 - Teal `--teal` #0b6e65: actions and accents on light surfaces (primary button, step numbers, labels). 6.1:1 on white.
 - Ink #0f1c2e for text, #475467 for secondary text. Grounds: #f6f8fb page, #eaf3f7 tinted bands, white cards.
 - WhatsApp green #166534 only on the floating button.
-- Dark mode follows the system setting (prefers-color-scheme). Role tokens switch: page #0b1524, surface #112033, tint #0f2236, text #e8eef5, secondary #a9b7c8, accents on dark #5fe3d2, navy-as-text #cfe1f3. Navy bands, the teal buttons and the aqua accents stay. Photos dim slightly; the header CTA turns teal. Always use role tokens (--superficie, --texto, --texto-suave, --marino-texto, --acento-texto, --banda-oscura), never --blanco or --tinta for surfaces or body text.
+- Dark mode follows the system setting by default; a sun/moon button in the header lets the visitor choose and the choice is saved in localStorage. theme.js (loaded in <head>, before the CSS) sets data-tema on <html> to avoid a flash; without JS the page follows prefers-color-scheme and the button is hidden. Role tokens switch: page #0b1524, surface #112033, tint #0f2236, text #e8eef5, secondary #a9b7c8, accents on dark #5fe3d2, navy-as-text #cfe1f3. Navy bands, the teal buttons and the aqua accents stay. Photos dim slightly; the header CTA turns teal. Always use role tokens (--superficie, --texto, --texto-suave, --marino-texto, --acento-texto, --banda-oscura), never --blanco or --tinta for surfaces or body text.
 
 ## Type
 - Display: Instrument Serif 400 for h1, h2, service names, prices, the featured review and step numbers. Italic only in the hero headline accent and the step numbers.

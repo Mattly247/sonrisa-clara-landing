@@ -20,6 +20,7 @@
 
   <link rel="preload" href="fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/plus-jakarta-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a2b4c'/%3E%3Cpath d='M22 16c-6 0-9 5-9 11 0 7 3 10 4 16 1 5 2 9 5 9s3-6 5-11c1-3 2-4 5-4s4 1 5 4c2 5 2 11 5 11s4-4 5-9c1-6 4-9 4-16 0-6-3-11-9-11-4 0-6 2-10 2s-6-2-10-2z' fill='%232fd3c0'/%3E%3C/svg%3E">
 </head>
@@ -40,19 +41,6 @@
         <span>Sonrisa Clara</span>
       </a>
 
-      <button
-        type="button"
-        id="btn-menu"
-        class="btn-menu btn-icono"
-        aria-label="Abrir menú de navegación"
-        aria-expanded="false"
-        aria-controls="nav-principal"
-      >
-        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
-          <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      </button>
-
       <nav id="nav-principal" aria-label="Navegación principal">
         <a href="#servicios">Servicios y precios</a>
         <a href="#como-reservar">Cómo reservar</a>
@@ -61,6 +49,35 @@
         <a href="#ubicacion">Ubicación</a>
         <a href="#contacto" class="nav-cta">Reservar cita</a>
       </nav>
+
+      <div class="cabecera-acciones">
+        <button
+          type="button"
+          id="btn-tema"
+          class="btn-tema btn-icono"
+          aria-label="Activar modo oscuro"
+        >
+          <svg class="icono-luna" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+            <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+          </svg>
+          <svg class="icono-sol" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.9"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button
+          type="button"
+          id="btn-menu"
+          class="btn-menu btn-icono"
+          aria-label="Abrir menú de navegación"
+          aria-expanded="false"
+          aria-controls="nav-principal"
+        >
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+            <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 

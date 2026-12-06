@@ -382,3 +382,42 @@ if (btnFlotante && hero && "IntersectionObserver" in window) {
   ).observe(hero);
 }
 
+/* ---------- Botón de modo claro / oscuro ---------- */
+
+const btnTema = document.getElementById("btn-tema");
+const raiz = document.documentElement;
+const consultaOscuro = window.matchMedia("(prefers-color-scheme: dark)");
+
+function preferenciaGuardada() {
+  try {
+    return localStorage.getItem("tema");
+  } catch {
+    return null;
+  }
+}
+
+function aplicarTema(tema) {
+  raiz.setAttribute("data-tema", tema);
+  btnTema?.setAttribute("aria-label", tema === "oscuro" ? "Activar modo claro" : "Activar modo oscuro");
+}
+
+if (btnTema) {
+  aplicarTema(raiz.getAttribute("data-tema") === "oscuro" ? "oscuro" : "claro");
+
+  btnTema.addEventListener("click", () => {
+    const nuevo = raiz.getAttribute("data-tema") === "oscuro" ? "claro" : "oscuro";
+    aplicarTema(nuevo);
+    try {
+      localStorage.setItem("tema", nuevo);
+    } catch {
+      /* Sin almacenamiento disponible: el cambio dura solo esta visita */
+    }
+  });
+
+  // Si la persona no eligió un tema, la página sigue los cambios del sistema
+  consultaOscuro.addEventListener("change", (evento) => {
+    if (!preferenciaGuardada()) aplicarTema(evento.matches ? "oscuro" : "claro");
+  });
+}
+
+

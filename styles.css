@@ -115,9 +115,36 @@
   accent-color: var(--teal);
 }
 
-/* ==================== MODO OSCURO ==================== */
+/* ==================== MODO OSCURO ====================
+   - Con JS: theme.js pone data-tema="claro" u "oscuro" en <html> (preferencia guardada o la del sistema).
+   - Sin JS: se sigue la preferencia del sistema. */
+:root[data-tema="oscuro"] {
+  --fondo: #0b1524;
+  --superficie: #112033;
+  --tinte: #0f2236;
+  --borde: #24384f;
+  --borde-campo: #7d90a8;
+  --hover-suave: #1a2f47;
+  --texto: #e8eef5;
+  --texto-suave: #a9b7c8;
+  --marino-texto: #cfe1f3;
+  --acento-texto: #5fe3d2;
+  --banda-oscura: #060d17;
+  --cabecera-fondo: rgba(11, 21, 36, 0.94);
+  --error: #ff8f80;
+  --anillo-foco: rgba(95, 227, 210, 0.24);
+  --sombra-sm: 0 2px 6px -2px rgba(0, 0, 0, 0.4);
+  --sombra-md: 0 18px 40px -18px rgba(0, 0, 0, 0.6);
+  --icono-mas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235fe3d2' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E");
+  color-scheme: dark;
+}
+
+:root[data-tema="claro"] {
+  color-scheme: light;
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-tema]) {
     --fondo: #0b1524;
     --superficie: #112033;
     --tinte: #0f2236;
@@ -136,19 +163,31 @@
     --sombra-md: 0 18px 40px -18px rgba(0, 0, 0, 0.6);
     --icono-mas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235fe3d2' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E");
   }
+}
 
-  .cabecera nav .nav-cta {
+:root[data-tema="oscuro"] .cabecera nav .nav-cta {
+  background-color: var(--teal);
+}
+
+:root[data-tema="oscuro"] .cabecera nav .nav-cta:hover {
+  background-color: var(--teal-hover);
+}
+
+/* Las fotos bajan un poco su brillo para no encandilar sobre fondo oscuro */
+:root[data-tema="oscuro"] .foto-servicios img,
+:root[data-tema="oscuro"] .foto-equipo img,
+:root[data-tema="oscuro"] .foto-consultorio {
+  filter: brightness(0.92);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema]) .cabecera nav .nav-cta {
     background-color: var(--teal);
   }
 
-  .cabecera nav .nav-cta:hover {
-    background-color: var(--teal-hover);
-  }
-
-  /* Las fotos bajan un poco su brillo para no encandilar sobre fondo oscuro */
-  .foto-servicios img,
-  .foto-equipo img,
-  .foto-consultorio {
+  :root:not([data-tema]) .foto-servicios img,
+  :root:not([data-tema]) .foto-equipo img,
+  :root:not([data-tema]) .foto-consultorio {
     filter: brightness(0.92);
   }
 }
@@ -439,6 +478,33 @@ nav .nav-cta:hover {
 }
 
 .btn-menu {
+  display: none;
+}
+
+.cabecera-interior nav {
+  margin-left: auto;
+}
+
+.cabecera-acciones {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-tema .icono-sol {
+  display: none;
+}
+
+:root[data-tema="oscuro"] .btn-tema .icono-sol {
+  display: block;
+}
+
+:root[data-tema="oscuro"] .btn-tema .icono-luna {
+  display: none;
+}
+
+/* Sin JS el botón no sirve, así que no se muestra */
+:root:not([data-tema]) .btn-tema {
   display: none;
 }
 
