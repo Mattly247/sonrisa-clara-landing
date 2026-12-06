@@ -1,0 +1,90 @@
+# Clínica Dental Sonrisa Clara · Landing page de demostración
+
+![Vista previa de la landing de Sonrisa Clara](og-image.png)
+
+Landing page para una clínica dental **ficticia** en San Isidro, Lima. Es un proyecto de demostración: muestra el tipo de página que desarrollo para negocios pequeños, con precios visibles y reserva por WhatsApp.
+
+**Demo en vivo:** https://sonrisa-clara-landing.mathiaslazoeng.workers.dev/
+
+> La clínica, el personal, las reseñas y los datos de contacto son inventados. Las fotos son imágenes de referencia de bancos de imágenes.
+
+## Qué resuelve
+
+Una persona que busca dentista quiere saber cuánto cuesta un tratamiento antes de escribir. La página está pensada para ese recorrido:
+
+1. Ve los tratamientos con su precio y duración.
+2. Elige uno y el formulario queda preseleccionado.
+3. Se abre WhatsApp con el mensaje ya escrito (nombre y tratamiento).
+
+## Funcionalidades
+
+- **Servicios y precios** en una grilla asimétrica, generada desde un solo arreglo de datos en `script.js`.
+- **Reserva por WhatsApp** desde el hero, cada tratamiento, el formulario y un botón flotante.
+- **Estado de atención en vivo** ("Abierto ahora" / "Cerrado · abre…") calculado con la hora de Lima a partir del horario publicado.
+- **Formulario con validación accesible**: etiquetas visibles, mensajes de error claros y anunciados a lectores de pantalla.
+- **Mapa de Google bajo demanda**: se carga solo al hacer clic (patrón fachada), para no penalizar la carga inicial.
+- **Modo claro y oscuro**: sigue la configuración del sistema y se puede cambiar con un botón; la elección se recuerda.
+- **Animaciones suaves al hacer scroll**, desactivadas si la persona prefiere reducir el movimiento.
+- **Menú móvil** con cierre por teclado (Escape).
+
+## Stack
+
+- HTML, CSS y JavaScript **vanilla**, sin frameworks ni dependencias.
+- Fuentes autohospedadas: Instrument Serif y Plus Jakarta Sans (licencia OFL).
+- Imágenes en WebP con `width`/`height`, carga prioritaria en el hero y diferida en el resto.
+- Despliegue automático en **Cloudflare Workers** con cada `git push` a `main`.
+
+## Seguridad
+
+Cabeceras definidas en `_headers`:
+
+- **Content-Security-Policy estricta**: scripts, estilos, fuentes e imágenes solo del propio sitio; Google permitido únicamente para el iframe del mapa. Sin scripts ni estilos en línea.
+- Protección contra clickjacking (`frame-ancestors 'none'`, `X-Frame-Options: DENY`).
+- `X-Content-Type-Options`, `Referrer-Policy` y `Permissions-Policy` (cámara, micrófono, ubicación y pagos bloqueados).
+- `noindex` para que los buscadores no muestren una clínica que no existe.
+
+En el código: el contenido dinámico se escribe con `textContent` (sin `innerHTML`), el mensaje de WhatsApp se codifica con `encodeURIComponent` y los enlaces externos usan `noopener noreferrer`.
+
+## Accesibilidad
+
+- Contraste WCAG AA en modo claro y oscuro.
+- Foco visible en todos los elementos interactivos y enlace "Saltar al contenido".
+- Objetivos táctiles de al menos 44 px.
+- Textos alternativos descriptivos en todas las fotos.
+- Soporte para `prefers-reduced-motion`.
+
+## Estructura
+
+```
+├── index.html        Estructura y contenido
+├── styles.css        Estilos, variables de diseño y modo oscuro
+├── script.js         Servicios, formulario, WhatsApp, mapa, menú y tema
+├── theme.js          Aplica el tema antes de pintar (evita el parpadeo)
+├── _headers          Cabeceras de seguridad para Cloudflare
+├── assets/           Fotos en WebP
+├── fonts/            Fuentes woff2 y sus licencias
+├── og-image.png      Imagen de vista previa para redes sociales
+├── PRODUCT.md        Contexto del producto
+└── DESIGN.md         Sistema de diseño (colores, tipografía, componentes)
+```
+
+## Ejecutarlo en local
+
+No necesita instalación. Desde la carpeta del proyecto:
+
+```bash
+python -m http.server 8000
+```
+
+Luego abre `http://localhost:8000`. (Abrir `index.html` con doble clic también funciona, pero algunas funciones del navegador se comportan distinto fuera de un servidor.)
+
+## Créditos
+
+- Fuentes: [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif) y [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans), licencia SIL Open Font License (incluida en `fonts/`).
+- Fotos: imágenes de referencia de bancos de imágenes. Las personas que aparecen no son pacientes ni personal de la clínica.
+
+## Autor
+
+**Mathias Lazo Yactayo** · Estudiante de Ingeniería de Software (UPC)
+
+Desarrollo páginas web para negocios pequeños de Lima. GitHub: [@Mattly247](https://github.com/Mattly247)
