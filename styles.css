@@ -763,10 +763,16 @@ nav .nav-cta:hover {
   object-position: 40% 30%;
 }
 
+.ficha-con-foto {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
 .foto-equipo {
-  margin-top: 36px;
-  aspect-ratio: 4 / 4.6;
-  max-width: 440px;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radio-md);
 }
 
 .foto-equipo img {
@@ -1592,6 +1598,11 @@ nav .nav-cta:hover {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .ficha-con-foto {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 18px;
+  }
+
   .paso-numero {
     font-size: 3.5rem;
   }
@@ -1665,5 +1676,6 @@ nav .nav-cta:hover {
     transform: none;
   }
 }
+
 
 
