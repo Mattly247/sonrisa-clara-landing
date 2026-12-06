@@ -1,5 +1,5 @@
 const TELEFONO_WHATSAPP = "51999999999";
- 
+
 const SERVICIOS = [
   {
     titulo: "Limpieza Dental",
@@ -34,12 +34,12 @@ const SERVICIOS = [
     duracion: "Según diagnóstico"
   }
 ];
- 
+
 /* Horario publicado: lunes a sábado de 9:00 a 19:00 (hora de Lima) */
 const HORARIO = { apertura: 9, cierre: 19, diasAbiertos: [1, 2, 3, 4, 5, 6] };
- 
+
 const prefiereMenosMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)");
- 
+
 const contenedorServicios = document.getElementById("contenedor-servicios");
 const selectServicio = document.getElementById("select-servicio");
 const btnMenu = document.getElementById("btn-menu");
@@ -54,18 +54,18 @@ const estadoClinica = document.getElementById("estado-clinica");
 const toastEl = document.getElementById("toast");
 const contenedorMapa = document.getElementById("contenedor-mapa");
 const btnCargarMapa = document.getElementById("btn-cargar-mapa");
- 
+
 let timeoutToast = null;
- 
+
 /* ---------- Utilidades ---------- */
- 
+
 function crear(etiqueta, clase, texto) {
   const elemento = document.createElement(etiqueta);
   if (clase) elemento.className = clase;
   if (texto) elemento.textContent = texto;
   return elemento;
 }
- 
+
 function crearIcono(id, tamano) {
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
@@ -79,89 +79,89 @@ function crearIcono(id, tamano) {
   svg.appendChild(uso);
   return svg;
 }
- 
+
 function desplazarA(elemento) {
   elemento?.scrollIntoView({ behavior: prefiereMenosMovimiento.matches ? "auto" : "smooth" });
 }
- 
+
 function mostrarToast(mensaje) {
   if (!toastEl) return;
   toastEl.textContent = mensaje;
   toastEl.classList.remove("oculto");
- 
+
   clearTimeout(timeoutToast);
   timeoutToast = setTimeout(() => {
     toastEl.classList.add("oculto");
   }, 4000);
 }
- 
+
 function abrirWhatsApp(mensaje) {
   const url = `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
   const ventana = window.open(url, "_blank");
- 
+
   if (!ventana) {
     mostrarToast("No se pudo abrir WhatsApp. Permite las ventanas emergentes en tu navegador e inténtalo de nuevo.");
     return;
   }
- 
+
   ventana.opener = null;
   mostrarToast("Abriendo WhatsApp…");
 }
- 
+
 /* ---------- Servicios en bento ---------- */
- 
+
 function renderizarServicios() {
   const tarjetas = document.createDocumentFragment();
   const opciones = document.createDocumentFragment();
- 
+
   SERVICIOS.forEach((servicio, indice) => {
     const item = crear("article", `bento-item bento-${indice + 1} revelar`);
- 
+
     const cabecera = crear("div", "bento-cabecera");
     cabecera.append(crear("h3", "", servicio.titulo), crear("p", "bento-duracion", servicio.duracion));
- 
+
     const precio = crear("p", "bento-precio");
     if (servicio.prefijo) precio.appendChild(crear("span", "precio-prefijo", servicio.prefijo));
     precio.appendChild(crear("span", "precio-monto", servicio.precio));
     if (servicio.sufijo) precio.appendChild(crear("span", "precio-sufijo", servicio.sufijo));
- 
+
     const accion = crear("button", "bento-accion");
     accion.type = "button";
     accion.dataset.indice = String(indice);
     accion.append(crear("span", "", "Reservar"), crear("span", "sr-only", ` ${servicio.titulo}`), crearIcono("icono-flecha", 20));
- 
+
     const pie = crear("div", "bento-pie");
     pie.append(precio, accion);
- 
+
     item.append(cabecera, crear("p", "bento-descripcion", servicio.descripcion), pie);
     tarjetas.appendChild(item);
- 
+
     const opcion = crear("option", "", servicio.titulo);
     opcion.value = servicio.titulo;
     opciones.appendChild(opcion);
   });
- 
+
   contenedorServicios?.replaceChildren(tarjetas);
   selectServicio?.appendChild(opciones);
 }
- 
+
 renderizarServicios();
- 
+
 contenedorServicios?.addEventListener("click", (evento) => {
   const boton = evento.target.closest("button[data-indice]");
   if (!boton) return;
   const servicio = SERVICIOS[Number(boton.dataset.indice)];
   if (!servicio || !selectServicio) return;
- 
+
   selectServicio.value = servicio.titulo;
   limpiarError(selectServicio, errorServicio);
   desplazarA(document.getElementById("contacto"));
   inputNombre?.focus({ preventScroll: true });
   mostrarToast(`${servicio.titulo} seleccionado. Escribe tu nombre para reservar.`);
 });
- 
+
 /* ---------- Estado de la clínica según el horario publicado ---------- */
- 
+
 function horaEnLima() {
   const partes = new Intl.DateTimeFormat("en-US", {
     timeZone: "America/Lima",
@@ -174,7 +174,7 @@ function horaEnLima() {
   const hora = Number(partes.find((p) => p.type === "hour")?.value);
   return { dia, hora };
 }
- 
+
 function actualizarEstado() {
   if (!estadoClinica) return;
   let ahora;
@@ -184,11 +184,11 @@ function actualizarEstado() {
     return;
   }
   if (ahora.dia === undefined || Number.isNaN(ahora.hora)) return;
- 
+
   const abreHoy = HORARIO.diasAbiertos.includes(ahora.dia);
   const abierto = abreHoy && ahora.hora >= HORARIO.apertura && ahora.hora < HORARIO.cierre;
   let texto;
- 
+
   if (abierto) {
     texto = "Abierto ahora · hasta las 7:00 p. m.";
   } else if (abreHoy && ahora.hora < HORARIO.apertura) {
@@ -198,94 +198,94 @@ function actualizarEstado() {
   } else {
     texto = "Cerrado · abre mañana, 9:00 a. m.";
   }
- 
+
   estadoClinica.textContent = texto;
   estadoClinica.classList.toggle("estado-abierto", abierto);
   estadoClinica.classList.toggle("estado-cerrado", !abierto);
 }
- 
+
 actualizarEstado();
- 
+
 btnAgenda?.addEventListener("click", () => {
   abrirWhatsApp("Hola, quisiera agendar una evaluación en Clínica Dental Sonrisa Clara (San Isidro).");
 });
- 
+
 btnCitaHero?.addEventListener("click", () => {
   abrirWhatsApp("Hola, quisiera agendar una cita en Clínica Dental Sonrisa Clara.");
 });
- 
+
 /* ---------- Menú móvil ---------- */
- 
+
 function cerrarMenuMovil() {
   if (!navPrincipal || !btnMenu) return;
   navPrincipal.classList.remove("activo");
   btnMenu.setAttribute("aria-expanded", "false");
   btnMenu.setAttribute("aria-label", "Abrir menú de navegación");
 }
- 
+
 if (btnMenu && navPrincipal) {
   btnMenu.addEventListener("click", () => {
     const estaAbierto = navPrincipal.classList.toggle("activo");
     btnMenu.setAttribute("aria-expanded", String(estaAbierto));
     btnMenu.setAttribute("aria-label", estaAbierto ? "Cerrar menú de navegación" : "Abrir menú de navegación");
   });
- 
+
   navPrincipal.querySelectorAll("a").forEach((enlace) => {
     enlace.addEventListener("click", cerrarMenuMovil);
   });
 }
- 
+
 document.addEventListener("keydown", (evento) => {
   if (evento.key === "Escape" && navPrincipal?.classList.contains("activo")) {
     cerrarMenuMovil();
     btnMenu?.focus();
   }
 });
- 
+
 /* ---------- Formulario ---------- */
- 
+
 function marcarError(campo, elementoError, mensaje) {
   if (!campo) return;
   campo.classList.add("invalido");
   campo.setAttribute("aria-invalid", "true");
   if (elementoError) elementoError.textContent = mensaje;
 }
- 
+
 function limpiarError(campo, elementoError) {
   if (!campo) return;
   campo.classList.remove("invalido");
   campo.removeAttribute("aria-invalid");
   if (elementoError) elementoError.textContent = "";
 }
- 
+
 inputNombre?.addEventListener("input", () => {
   if (inputNombre.value.trim()) limpiarError(inputNombre, errorNombre);
 });
- 
+
 selectServicio?.addEventListener("change", () => {
   if (selectServicio.value) limpiarError(selectServicio, errorServicio);
 });
- 
+
 formCita?.addEventListener("submit", (evento) => {
   evento.preventDefault();
- 
+
   const nombre = inputNombre ? inputNombre.value.replace(/\s+/g, " ").trim().slice(0, 80) : "";
   const servicio = selectServicio ? selectServicio.value : "";
   const servicioValido = SERVICIOS.some((item) => item.titulo === servicio);
   const nombreValido = nombre.length >= 2;
- 
+
   if (nombreValido) {
     limpiarError(inputNombre, errorNombre);
   } else {
     marcarError(inputNombre, errorNombre, "Escribe tu nombre (al menos 2 letras).");
   }
- 
+
   if (servicioValido) {
     limpiarError(selectServicio, errorServicio);
   } else {
     marcarError(selectServicio, errorServicio, "Elige un tratamiento de la lista.");
   }
- 
+
   if (!nombreValido) {
     inputNombre?.focus();
     return;
@@ -294,12 +294,12 @@ formCita?.addEventListener("submit", (evento) => {
     selectServicio?.focus();
     return;
   }
- 
+
   abrirWhatsApp(`Hola, soy ${nombre} y quisiera agendar una cita para ${servicio} en Clínica Dental Sonrisa Clara.`);
 });
- 
+
 /* ---------- Mapa bajo demanda ---------- */
- 
+
 btnCargarMapa?.addEventListener("click", () => {
   if (!contenedorMapa) return;
   const iframe = document.createElement("iframe");
@@ -310,20 +310,20 @@ btnCargarMapa?.addEventListener("click", () => {
   iframe.allowFullscreen = true;
   contenedorMapa.replaceChildren(iframe);
 });
- 
+
 /* ---------- Aparición suave al hacer scroll ----------
    El contenido es visible por defecto: solo se oculta si este script
    corre, el navegador soporta IntersectionObserver y la persona no pidió
    reducir el movimiento. Los elementos que ya están en pantalla no se ocultan. */
- 
+
 function activarRevelado() {
   if (prefiereMenosMovimiento.matches || !("IntersectionObserver" in window)) return;
- 
+
   const elementos = Array.from(document.querySelectorAll(".revelar"));
   const alturaVisible = window.innerHeight;
   const pendientes = elementos.filter((el) => el.getBoundingClientRect().top > alturaVisible * 0.92);
   if (pendientes.length === 0) return;
- 
+
   const observador = new IntersectionObserver(
     (entradas) => {
       entradas.forEach((entrada) => {
@@ -334,12 +334,12 @@ function activarRevelado() {
     },
     { rootMargin: "0px 0px -8% 0px", threshold: 0.12 }
   );
- 
+
   pendientes.forEach((el) => {
     el.classList.add("revelar-pendiente");
     observador.observe(el);
   });
- 
+
   // Si un salto (por ejemplo, un enlace del menú) pasa de largo un elemento,
   // también se muestra para que nada quede oculto por encima de la pantalla.
   let programado = false;
@@ -364,15 +364,15 @@ function activarRevelado() {
   }
   window.addEventListener("scroll", alHacerScroll, { passive: true });
 }
- 
+
 activarRevelado();
- 
+
 /* ---------- Botón flotante: se oculta mientras el hero está en pantalla ----------
    El hero ya tiene sus propios botones de WhatsApp; así el flotante no los tapa. */
- 
+
 const btnFlotante = document.querySelector(".btn-whatsapp-flotante");
 const hero = document.getElementById("inicio");
- 
+
 if (btnFlotante && hero && "IntersectionObserver" in window) {
   new IntersectionObserver(
     ([entrada]) => {
@@ -381,4 +381,4 @@ if (btnFlotante && hero && "IntersectionObserver" in window) {
     { threshold: 0.15 }
   ).observe(hero);
 }
- 
+
