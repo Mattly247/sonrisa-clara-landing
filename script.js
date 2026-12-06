@@ -41,6 +41,8 @@ const errorServicio = document.getElementById("error-servicio");
 const btnCitaHero = document.getElementById("btnCita");
 const toastEl = document.getElementById("toast");
  
+const prefiereMenosMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)");
+ 
 let servicioSeleccionadoActual = "";
 let ultimoElementoEnfocado = null;
 let timeoutToast = null;
@@ -53,7 +55,7 @@ function mostrarToast(mensaje) {
   clearTimeout(timeoutToast);
   timeoutToast = setTimeout(() => {
     toastEl.classList.add("oculto");
-  }, 3000);
+  }, 4000);
 }
  
 function renderizarServicios() {
@@ -76,7 +78,7 @@ function renderizarServicios() {
  
     const verMas = document.createElement("span");
     verMas.className = "ver-mas";
-    verMas.textContent = "Ver precio y duración →";
+    verMas.textContent = "Ver precio y duración";
  
     tarjeta.append(titulo, descripcion, verMas);
     fragmentoTarjetas.appendChild(tarjeta);
@@ -200,14 +202,15 @@ document.addEventListener("keydown", (evento) => {
  
 if (btnElegirServicio) {
   btnElegirServicio.addEventListener("click", () => {
-    const servicioElegido = servicioSeleccionadoActual || btnElegirServicio.dataset.servicio;
-    if (servicioElegido && selectServicio) {
-      selectServicio.value = servicioElegido;
+    if (servicioSeleccionadoActual && selectServicio) {
+      selectServicio.value = servicioSeleccionadoActual;
       limpiarError(selectServicio, errorServicio);
     }
     cerrarModal();
-    document.getElementById("contacto")?.scrollIntoView({ behavior: "smooth" });
-    inputNombre?.focus();
+    document.getElementById("contacto")?.scrollIntoView({
+      behavior: prefiereMenosMovimiento.matches ? "auto" : "smooth"
+    });
+    inputNombre?.focus({ preventScroll: true });
   });
 }
  
@@ -216,12 +219,12 @@ function abrirWhatsApp(mensaje) {
   const ventana = window.open(url, "_blank");
  
   if (!ventana) {
-    mostrarToast("Tu navegador bloqueó la ventana emergente. Permite popups para abrir WhatsApp.");
+    mostrarToast("No se pudo abrir WhatsApp. Permite las ventanas emergentes en tu navegador e inténtalo de nuevo.");
     return;
   }
  
   ventana.opener = null;
-  mostrarToast("Redirigiendo a WhatsApp...");
+  mostrarToast("Abriendo WhatsApp…");
 }
  
 function marcarError(campo, elementoError, mensaje) {
@@ -276,14 +279,14 @@ if (formCita) {
     let esValido = true;
  
     if (!nombre || nombre.length < 2) {
-      marcarError(inputNombre, errorNombre, "Por favor, ingresa tu nombre completo.");
+      marcarError(inputNombre, errorNombre, "Escribe tu nombre (al menos 2 letras).");
       esValido = false;
     } else {
       limpiarError(inputNombre, errorNombre);
     }
  
     if (!servicioValido) {
-      marcarError(selectServicio, errorServicio, "Selecciona un tratamiento válido para continuar.");
+      marcarError(selectServicio, errorServicio, "Elige un tratamiento de la lista.");
       esValido = false;
     } else {
       limpiarError(selectServicio, errorServicio);

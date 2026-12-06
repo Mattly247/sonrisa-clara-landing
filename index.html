@@ -2,9 +2,10 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Clínica Dental Sonrisa Clara | Odontología en San Isidro, Lima</title>
   <meta name="description" content="Clínica Dental Sonrisa Clara en San Isidro, Lima. Limpieza dental, ortodoncia, blanqueamiento e implantes con atención moderna y sin dolor.">
+  <meta name="theme-color" content="#0369a1">
  
   <meta property="og:type" content="website">
   <meta property="og:title" content="Clínica Dental Sonrisa Clara | Odontología Integral en Lima">
@@ -16,10 +17,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="robots" content="noindex, nofollow">
  
+  <link rel="preload" href="fonts/plus-jakarta-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/plus-jakarta-sans-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230284c7'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='28' fill='%23ffffff'%3ESC%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -32,12 +32,14 @@
     <button
       type="button"
       id="btn-menu"
-      class="btn-menu"
+      class="btn-menu btn-icono"
       aria-label="Abrir menú de navegación"
       aria-expanded="false"
       aria-controls="nav-principal"
     >
-      ☰
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+        <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
     </button>
     <nav id="nav-principal" aria-label="Navegación principal">
       <a href="#inicio">Inicio</a>
@@ -57,67 +59,33 @@
     </section>
  
     <section id="servicios" aria-labelledby="titulo-servicios">
-      <h2 id="titulo-servicios">Nuestros Servicios</h2>
+      <h2 id="titulo-servicios">Nuestros servicios</h2>
       <div id="contenedor-servicios" class="grid-servicios"></div>
-    </section>
- 
-    <section id="contacto" aria-labelledby="titulo-contacto">
-      <h2 id="titulo-contacto">Agenda tu cita hoy</h2>
-      <p>Completa tus datos y te atenderemos directo por WhatsApp.</p>
-      <p><strong>Dirección:</strong> Av. Javier Prado Este 1234, San Isidro</p>
-      <p><strong>Horario:</strong> Lunes a Sábado de 9:00 a.m. a 7:00 p.m.</p>
- 
-      <form id="form-cita" class="formulario-cita" novalidate>
-        <div class="campo-grupo">
-          <label for="input-nombre" class="sr-only">Nombre completo</label>
-          <input
-            type="text"
-            id="input-nombre"
-            name="nombre"
-            maxlength="80"
-            placeholder="Tu nombre completo"
-            autocomplete="name"
-            aria-describedby="error-nombre"
-          >
-          <span id="error-nombre" class="mensaje-error" role="alert" aria-live="polite"></span>
-        </div>
- 
-        <div class="campo-grupo">
-          <label for="select-servicio" class="sr-only">Tratamiento de interés</label>
-          <select
-            id="select-servicio"
-            name="servicio"
-            aria-describedby="error-servicio"
-          >
-            <option value="">Selecciona un tratamiento...</option>
-          </select>
-          <span id="error-servicio" class="mensaje-error" role="alert" aria-live="polite"></span>
-        </div>
- 
-        <button type="submit">Reservar cita por WhatsApp</button>
-      </form>
+      <noscript>
+        <p class="aviso-sin-js">Para ver precios y duración de cada tratamiento, activa JavaScript o escríbenos por WhatsApp con el botón de la esquina.</p>
+      </noscript>
     </section>
  
     <section id="resenas" aria-labelledby="titulo-resenas">
       <div class="contenedor">
         <h2 id="titulo-resenas">Lo que dicen nuestros pacientes</h2>
-        <p>Experiencias reales en ortodoncia, estética dental y atención preventiva.</p>
+        <p>Reseñas de ejemplo sobre ortodoncia, estética dental y atención preventiva.</p>
  
         <div class="grid-resenas">
           <article class="tarjeta-resena">
-            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <p class="estrellas" role="img" aria-label="5 de 5 estrellas"></p>
             <p class="cita">"Me explicaron cada paso de mi tratamiento con mucha paciencia y cero apuros. Desde la primera consulta sentí confianza."</p>
             <p class="autor"><strong>Camila Paredes</strong> · Ortodoncia</p>
           </article>
  
           <article class="tarjeta-resena">
-            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <p class="estrellas" role="img" aria-label="5 de 5 estrellas"></p>
             <p class="cita">"Tenía sensibilidad al frío y me daba miedo ir al odontólogo. La limpieza fue suave y el resultado quedó natural."</p>
             <p class="autor"><strong>Diego Huamán</strong> · Profilaxis y cuidado</p>
           </article>
  
           <article class="tarjeta-resena">
-            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+            <p class="estrellas" role="img" aria-label="5 de 5 estrellas"></p>
             <p class="cita">"Reservé por WhatsApp en minutos, me confirmaron el horario exacto y la atención fue puntual y muy profesional."</p>
             <p class="autor"><strong>Valeria Quispe</strong> · Diseño de sonrisa</p>
           </article>
@@ -138,7 +106,7 @@
  
           <details class="item-faq">
             <summary>¿Cómo puedo separar una cita o consultar precios?</summary>
-            <p>Puedes escribirnos directamente por el botón de WhatsApp o completar el formulario de contacto para coordinar un horario disponible.</p>
+            <p>Toca cualquier servicio para ver su precio. Para reservar, escríbenos por WhatsApp o completa el formulario de contacto al final de la página.</p>
           </details>
  
           <details class="item-faq">
@@ -154,15 +122,15 @@
       </div>
     </section>
  
-    <section id="confianza" class="seccion">
+    <section id="confianza" aria-labelledby="titulo-confianza">
       <div class="contenedor">
-        <h2>Atención profesional y facilidades de pago</h2>
-        <p class="subtitulo-seccion">Pensada para que te sientas seguro desde tu primera evaluación.</p>
+        <h2 id="titulo-confianza">Atención profesional y facilidades de pago</h2>
+        <p>Pensada para que te sientas seguro desde tu primera evaluación.</p>
  
         <div class="grid-confianza">
           <article class="tarjeta-confianza">
             <h3>Equipo odontológico</h3>
-            <p><strong>Dra. Valeria Mendoza</strong> — Cirujana Dentista (COP 00000, ficticio), especialista en rehabilitación y estética dental con enfoque preventivo y mínimamente invasivo.</p>
+            <p><strong>Dra. Valeria Mendoza</strong>, cirujana dentista (COP 00000, ficticio), especialista en rehabilitación y estética dental con enfoque preventivo y mínimamente invasivo.</p>
           </article>
  
           <article class="tarjeta-confianza">
@@ -181,28 +149,63 @@
         <div class="grid-ubicacion">
           <div class="info-ubicacion">
             <h3>Clínica Dental Sonrisa Clara</h3>
-            <p><strong>Zona:</strong> Av. Javier Prado Este, San Isidro, Lima</p>
-            <p><strong>Horario:</strong> Lunes a sábado de 9:00 a. m. a 7:00 p. m.</p>
-            <p><strong>Atención:</strong> Previa cita y consultas rápidas por WhatsApp</p>
+            <p><strong>Dirección:</strong> Av. Javier Prado Este 1234, San Isidro, Lima</p>
+            <p><strong>Horario:</strong> lunes a sábado, de 9:00 a. m. a 7:00 p. m.</p>
+            <p><strong>Atención:</strong> previa cita y consultas rápidas por WhatsApp</p>
             <a
               class="btn-mapa"
               href="https://www.google.com/maps/search/?api=1&query=Av.+Javier+Prado+Este,+San+Isidro,+Lima"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Abrir en Google Maps
+              Abrir en Google Maps<span class="sr-only"> (se abre en una pestaña nueva)</span>
             </a>
           </div>
  
           <div class="mapa-caja" id="contenedor-mapa">
             <div class="mapa-fachada">
               <p><strong>Av. Javier Prado Este, San Isidro, Lima</strong></p>
-              <p>Carga el mapa interactivo solo cuando lo necesites.</p>
-              <button type="button" id="btn-cargar-mapa">Cargar mapa interactivo</button>
+              <p>El mapa de Google se carga solo cuando lo abres.</p>
+              <button type="button" id="btn-cargar-mapa">Ver mapa interactivo</button>
             </div>
           </div>
         </div>
       </div>
+    </section>
+ 
+    <section id="contacto" aria-labelledby="titulo-contacto">
+      <h2 id="titulo-contacto">Agenda tu cita hoy</h2>
+      <p>Déjanos tu nombre y el tratamiento: se abrirá WhatsApp con tu mensaje listo para enviar.</p>
+ 
+      <form id="form-cita" class="formulario-cita" novalidate>
+        <div class="campo-grupo">
+          <label for="input-nombre">Nombre completo</label>
+          <input
+            type="text"
+            id="input-nombre"
+            name="nombre"
+            maxlength="80"
+            placeholder="Ej.: Ana Torres"
+            autocomplete="name"
+            aria-describedby="error-nombre"
+          >
+          <span id="error-nombre" class="mensaje-error" aria-live="polite"></span>
+        </div>
+ 
+        <div class="campo-grupo">
+          <label for="select-servicio">Tratamiento</label>
+          <select
+            id="select-servicio"
+            name="servicio"
+            aria-describedby="error-servicio"
+          >
+            <option value="">Elige un tratamiento</option>
+          </select>
+          <span id="error-servicio" class="mensaje-error" aria-live="polite"></span>
+        </div>
+ 
+        <button type="submit">Enviar por WhatsApp</button>
+      </form>
     </section>
   </main>
  
@@ -215,14 +218,18 @@
     aria-hidden="true"
   >
     <div class="modal-caja">
-      <button type="button" id="btn-cerrar-modal" class="btn-cerrar" aria-label="Cerrar ventana">✕</button>
+      <button type="button" id="btn-cerrar-modal" class="btn-cerrar btn-icono" aria-label="Cerrar ventana">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
       <h3 id="modal-titulo"></h3>
       <p id="modal-descripcion"></p>
       <div class="modal-detalles">
-        <p><strong>Inversión:</strong> <span id="modal-precio"></span></p>
+        <p><strong>Precio:</strong> <span id="modal-precio"></span></p>
         <p><strong>Duración estimada:</strong> <span id="modal-duracion"></span></p>
       </div>
-      <button type="button" id="btn-elegir-servicio">Seleccionar este tratamiento</button>
+      <button type="button" id="btn-elegir-servicio">Reservar este tratamiento</button>
     </div>
   </div>
  
@@ -237,11 +244,16 @@
     href="https://wa.me/51999999999?text=Hola%2C%20quisiera%20consultar%20por%20una%20cita%20en%20Sonrisa%20Clara."
     target="_blank"
     rel="noopener noreferrer"
-    aria-label="Consultar por WhatsApp"
+    aria-label="Escribir por WhatsApp (se abre en una pestaña nueva)"
   >
-    WhatsApp
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+      <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M9 8.5c.2-.4.5-.4.7-.4h.5c.2 0 .4 0 .5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c-.1.1-.1.3 0 .5.5.9 1.3 1.7 2.2 2.2.2.1.4.1.5 0l.6-.5c.2-.1.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.5c0 .2 0 .5-.4.7-.5.3-1.3.5-2.1.3-1.6-.4-3.5-2.1-4.3-3.6-.5-.9-.6-1.9-.2-2.3z" fill="currentColor"/>
+    </svg>
+    <span>WhatsApp</span>
   </a>
  
   <script src="script.js" defer></script>
 </body>
 </html>
+ 
