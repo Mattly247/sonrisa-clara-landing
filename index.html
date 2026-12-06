@@ -84,31 +84,26 @@
           </p>
         </div>
  
-        <aside class="agenda" aria-labelledby="titulo-agenda">
-          <div class="agenda-ilustracion" aria-hidden="true">
-            <svg viewBox="0 0 320 200" width="320" height="200" focusable="false">
-              <circle class="ilus-halo" cx="160" cy="104" r="86"/>
-              <circle class="ilus-anillo" cx="160" cy="104" r="70"/>
-              <path class="ilus-diente" d="M134 52c-17 0-26 13-26 30 0 19 9 29 12 46 3 15 6 30 15 30 8 0 9-17 13-31 2-8 5-11 12-11s10 3 12 11c4 14 5 31 13 31 9 0 12-15 15-30 3-17 12-27 12-46 0-17-9-30-26-30-11 0-16 6-26 6s-15-6-26-6z"/>
-              <path class="ilus-brillo" d="M128 70c-6 4-8 11-7 19"/>
-              <path class="ilus-chispa ilus-chispa-1" d="M224 52v16M216 60h16"/>
-              <path class="ilus-chispa ilus-chispa-2" d="M98 132v10M93 137h10"/>
-              <circle class="ilus-punto" cx="236" cy="128" r="3"/>
-              <circle class="ilus-punto" cx="88" cy="70" r="2.5"/>
-            </svg>
-          </div>
+        <div class="hero-visual">
+          <figure class="hero-foto">
+            <img
+              src="assets/hero-recepcion.webp"
+              width="1200"
+              height="670"
+              alt="Recepción de una clínica dental luminosa: una paciente conversa con la recepcionista junto al mostrador de madera, con sofás turquesa al fondo."
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            >
+          </figure>
  
-          <div class="agenda-cuerpo">
+          <aside class="agenda" aria-labelledby="titulo-agenda">
             <h2 id="titulo-agenda">Agenda tu evaluación en San Isidro</h2>
             <p id="estado-clinica" class="agenda-estado">Lunes a sábado, de 9:00 a. m. a 7:00 p. m.</p>
  
             <dl class="agenda-horario">
               <div>
-                <dt>Lunes a viernes</dt>
-                <dd>9:00 a. m. – 7:00 p. m.</dd>
-              </div>
-              <div>
-                <dt>Sábado</dt>
+                <dt>Lunes a sábado</dt>
                 <dd>9:00 a. m. – 7:00 p. m.</dd>
               </div>
               <div>
@@ -126,16 +121,28 @@
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="#icono-whatsapp"/></svg>
               Agendar por WhatsApp
             </button>
-          </div>
-        </aside>
+          </aside>
+        </div>
       </div>
     </section>
  
     <section id="servicios" class="seccion" aria-labelledby="titulo-servicios">
       <div class="contenedor">
-        <div class="seccion-cabecera revelar">
-          <h2 id="titulo-servicios">Tratamientos y precios</h2>
-          <p>Cada tratamiento muestra su costo y su duración. Elige uno y te llevamos directo al formulario de reserva.</p>
+        <div class="servicios-intro">
+          <div class="seccion-cabecera revelar">
+            <h2 id="titulo-servicios">Tratamientos y precios</h2>
+            <p>Cada tratamiento muestra su costo y su duración. Elige uno y te llevamos directo al formulario de reserva.</p>
+          </div>
+          <figure class="foto-servicios revelar">
+            <img
+              src="assets/diagnostico-digital.webp"
+              width="800"
+              height="600"
+              alt="Un odontólogo señala una radiografía panorámica en un monitor mientras la paciente, sentada en el sillón dental, observa la pantalla."
+              loading="lazy"
+              decoding="async"
+            >
+          </figure>
         </div>
         <div id="contenedor-servicios" class="bento"></div>
         <p class="bento-nota revelar">Precios de referencia. El costo final se confirma en tu evaluación.</p>
@@ -175,6 +182,16 @@
         <div class="equipo-texto revelar">
           <h2 id="titulo-equipo">Atención profesional y facilidades de pago</h2>
           <p>Pensada para que te sientas seguro desde tu primera evaluación.</p>
+          <figure class="foto-equipo">
+            <img
+              src="assets/atencion-especialista.webp"
+              width="800"
+              height="1200"
+              alt="Un odontólogo con uniforme azul, lentes y mascarilla revisa los dientes de una paciente recostada en el sillón."
+              loading="lazy"
+              decoding="async"
+            >
+          </figure>
         </div>
         <div class="equipo-fichas">
           <article class="ficha revelar">
@@ -266,6 +283,15 @@
  
         <div class="grid-ubicacion revelar">
           <div class="info-ubicacion">
+            <img
+              class="foto-consultorio"
+              src="assets/consultorio-san-isidro.webp"
+              width="800"
+              height="535"
+              alt="Consultorio dental moderno y luminoso con sillón turquesa, muebles blancos y persiana sobre una ventana amplia."
+              loading="lazy"
+              decoding="async"
+            >
             <h3>Clínica Dental Sonrisa Clara</h3>
             <dl>
               <div>
@@ -352,6 +378,7 @@
     <div class="contenedor pie-interior">
       <p class="pie-marca">Sonrisa Clara</p>
       <p>Proyecto de demostración · Diseño y desarrollo: <a href="https://github.com/Mattly247" target="_blank" rel="noopener noreferrer">Mathias Lazo</a></p>
+      <p class="pie-credito">Fotos de referencia de bancos de imágenes; las personas no son pacientes ni personal de la clínica.</p>
     </div>
   </footer>
  

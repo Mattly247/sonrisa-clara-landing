@@ -22,14 +22,15 @@ Restrained, with one dark anchor and one accent.
 - Touch targets ≥44px; main buttons 52px.
 
 ## Components
-- Hero: navy with soft radial light (aqua top right, blue bottom left). Right side, the "Agenda tu evaluación" card: drawn tooth illustration, live open/closed status from the published hours (Lima time), weekly schedule, address, WhatsApp button.
+- Hero: navy with soft radial light. Right side, the reception photo (rounded, revealed with a clip-path wipe on load) with the "Agenda tu evaluación" card overlapping its lower left: live open/closed status from the published hours (Lima time), weekly schedule, address, WhatsApp button.
+- Photos: WebP in assets/ (hero 1200 px, others 800 px), explicit width/height, lazy except the hero. Services intro pairs the heading with the diagnosis photo; the team section shows the specialist photo; the location card opens with the treatment-room photo.
 - Services bento: Limpieza and Blanqueamiento small, Ortodoncia large navy feature, Implantes full-width tinted row. Each has serif name, duration, description, serif price and a pill "Reservar" that preselects the form.
 - Reviews: editorial on navy; one large serif pull quote, two smaller quotes between hairlines.
 - Team, FAQ: hairline lists, no boxes. Steps: serif italic numbers over a navy rule.
 - Map: facade with soft radial tint; Google iframe only after click.
 
 ## Motion
-- Focal moment: the agenda card rises and the tooth outline draws itself, then the shine and sparkles appear (once, on load).
+- Focal moment: the hero photo wipes in from the right and the agenda card rises over it (once, on load).
 - Sections and list items fade up gently when scrolled into view, with a short stagger inside lists. Content is visible by default; hiding only happens when JS runs and the visitor has not asked for reduced motion.
 - The floating WhatsApp button hides while the hero is on screen.
 - All motion off under prefers-reduced-motion.

@@ -190,13 +190,13 @@ function actualizarEstado() {
   let texto;
  
   if (abierto) {
-    texto = "Abierto ahora · atendemos hasta las 7:00 p. m.";
+    texto = "Abierto ahora · hasta las 7:00 p. m.";
   } else if (abreHoy && ahora.hora < HORARIO.apertura) {
-    texto = "Cerrado ahora · abrimos hoy a las 9:00 a. m.";
+    texto = "Cerrado · abre hoy a las 9:00 a. m.";
   } else if (ahora.dia === 6 || ahora.dia === 0) {
-    texto = "Cerrado ahora · abrimos el lunes a las 9:00 a. m.";
+    texto = "Cerrado · abre el lunes, 9:00 a. m.";
   } else {
-    texto = "Cerrado ahora · abrimos mañana a las 9:00 a. m.";
+    texto = "Cerrado · abre mañana, 9:00 a. m.";
   }
  
   estadoClinica.textContent = texto;
