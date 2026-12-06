@@ -101,7 +101,56 @@
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --transicion: 0.22s var(--ease);
 
+  /* Roles de color (cambian en modo oscuro) */
+  --superficie: #ffffff;
+  --texto: #0f1c2e;
+  --texto-suave: #475467;
+  --marino-texto: #0a2b4c;
+  --acento-texto: #0b6e65;
+  --banda-oscura: #0f1c2e;
+  --cabecera-fondo: rgba(255, 255, 255, 0.96);
+  --icono-mas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b6e65' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E");
+
+  color-scheme: light dark;
   accent-color: var(--teal);
+}
+
+/* ==================== MODO OSCURO ==================== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #0b1524;
+    --superficie: #112033;
+    --tinte: #0f2236;
+    --borde: #24384f;
+    --borde-campo: #7d90a8;
+    --hover-suave: #1a2f47;
+    --texto: #e8eef5;
+    --texto-suave: #a9b7c8;
+    --marino-texto: #cfe1f3;
+    --acento-texto: #5fe3d2;
+    --banda-oscura: #060d17;
+    --cabecera-fondo: rgba(11, 21, 36, 0.94);
+    --error: #ff8f80;
+    --anillo-foco: rgba(95, 227, 210, 0.24);
+    --sombra-sm: 0 2px 6px -2px rgba(0, 0, 0, 0.4);
+    --sombra-md: 0 18px 40px -18px rgba(0, 0, 0, 0.6);
+    --icono-mas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235fe3d2' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E");
+  }
+
+  .cabecera nav .nav-cta {
+    background-color: var(--teal);
+  }
+
+  .cabecera nav .nav-cta:hover {
+    background-color: var(--teal-hover);
+  }
+
+  /* Las fotos bajan un poco su brillo para no encandilar sobre fondo oscuro */
+  .foto-servicios img,
+  .foto-equipo img,
+  .foto-consultorio {
+    filter: brightness(0.92);
+  }
 }
 
 /* ==================== BASE ==================== */
@@ -123,9 +172,9 @@ body {
   font-family: var(--sans);
   font-size: 1.0625rem;
   line-height: 1.65;
-  color: var(--tinta);
+  color: var(--texto);
   background-color: var(--fondo);
-  caret-color: var(--teal);
+  caret-color: var(--acento-texto);
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
@@ -134,7 +183,7 @@ h1,
 h2 {
   font-family: var(--serif);
   font-weight: 400;
-  color: var(--tinta);
+  color: var(--texto);
   text-wrap: balance;
   letter-spacing: -0.015em;
   line-height: 1.02;
@@ -142,13 +191,13 @@ h2 {
 
 h1 em {
   font-style: italic;
-  color: var(--teal);
+  color: var(--acento-texto);
 }
 
 h3 {
   font-family: var(--sans);
   font-weight: 700;
-  color: var(--tinta);
+  color: var(--texto);
   text-wrap: balance;
   line-height: 1.3;
   letter-spacing: -0.01em;
@@ -173,7 +222,7 @@ svg {
 }
 
 :focus-visible {
-  outline: 3px solid var(--teal);
+  outline: 3px solid var(--acento-texto);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -202,7 +251,7 @@ svg {
   left: 16px;
   top: -100px;
   z-index: 100;
-  background-color: var(--tinta);
+  background-color: var(--banda-oscura);
   color: var(--blanco);
   padding: 10px 16px;
   border-radius: var(--radio-sm);
@@ -259,9 +308,9 @@ button {
 }
 
 .btn-secundario {
-  background-color: var(--blanco);
-  color: var(--marino);
-  border-color: var(--marino);
+  background-color: var(--superficie);
+  color: var(--marino-texto);
+  border-color: var(--marino-texto);
 }
 
 .btn-secundario:hover {
@@ -299,7 +348,7 @@ button {
   width: var(--toque);
   height: var(--toque);
   border-radius: var(--radio-sm);
-  color: var(--tinta);
+  color: var(--texto);
   transition: background-color var(--transicion);
 }
 
@@ -309,7 +358,7 @@ button {
 
 /* ==================== AVISO DEMO Y CABECERA ==================== */
 .aviso-demo {
-  background-color: var(--tinta);
+  background-color: var(--banda-oscura);
   color: var(--blanco);
   text-align: center;
   font-size: 0.875rem;
@@ -321,7 +370,7 @@ button {
   position: sticky;
   top: 0;
   z-index: 30;
-  background-color: rgba(255, 255, 255, 0.96);
+  background-color: var(--cabecera-fondo);
   border-bottom: 1px solid var(--borde);
 }
 
@@ -343,7 +392,7 @@ button {
   font-family: var(--serif);
   font-size: 1.6rem;
   letter-spacing: -0.01em;
-  color: var(--marino);
+  color: var(--marino-texto);
   text-decoration: none;
 }
 
@@ -362,7 +411,7 @@ nav {
 }
 
 nav a {
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
   font-weight: 500;
   font-size: 0.95rem;
   text-decoration: none;
@@ -370,7 +419,7 @@ nav a {
 }
 
 nav a:hover {
-  color: var(--marino);
+  color: var(--marino-texto);
 }
 
 nav .nav-cta {
@@ -484,8 +533,8 @@ nav .nav-cta:hover {
   bottom: 0;
   width: min(360px, 82%);
   padding: 24px 26px 26px;
-  background-color: var(--blanco);
-  color: var(--tinta);
+  background-color: var(--superficie);
+  color: var(--texto);
   border-radius: var(--radio-lg);
   box-shadow: var(--sombra-agenda);
   animation: agenda-entrada 0.9s var(--ease) 0.45s both;
@@ -503,7 +552,7 @@ nav .nav-cta:hover {
   gap: 8px;
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
 }
 
 .agenda-estado::before {
@@ -515,7 +564,7 @@ nav .nav-cta:hover {
 }
 
 .agenda-estado.estado-abierto {
-  color: var(--teal);
+  color: var(--acento-texto);
 }
 
 .agenda-estado.estado-abierto::before {
@@ -538,7 +587,7 @@ nav .nav-cta:hover {
 }
 
 .agenda-horario dt {
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
 }
 
 .agenda-horario dd {
@@ -554,11 +603,11 @@ nav .nav-cta:hover {
   align-items: center;
   gap: 8px;
   font-size: 0.92rem;
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
 }
 
 .agenda-direccion svg {
-  color: var(--teal);
+  color: var(--acento-texto);
 }
 
 @keyframes foto-revelar {
@@ -604,12 +653,12 @@ nav .nav-cta:hover {
 .contacto-texto p {
   margin-top: 18px;
   font-size: 1.1rem;
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
   max-width: 56ch;
 }
 
 .aviso-sin-js {
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
 }
 
 /* Fotos de sección */
@@ -696,7 +745,7 @@ nav .nav-cta:hover {
   flex-direction: column;
   gap: 16px;
   padding: clamp(24px, 2.5vw, 32px);
-  background-color: var(--blanco);
+  background-color: var(--superficie);
   border: 1px solid var(--borde);
   border-radius: var(--radio-lg);
 }
@@ -713,11 +762,11 @@ nav .nav-cta:hover {
   margin-top: 6px;
   font-size: 0.9rem;
   font-weight: 500;
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
 }
 
 .bento-descripcion {
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
   max-width: 44ch;
 }
 
@@ -748,7 +797,7 @@ nav .nav-cta:hover {
   font-family: var(--serif);
   font-size: var(--t-precio);
   letter-spacing: -0.02em;
-  color: var(--marino);
+  color: var(--marino-texto);
   font-variant-numeric: lining-nums;
   white-space: nowrap;
 }
@@ -757,7 +806,7 @@ nav .nav-cta:hover {
 .precio-sufijo {
   font-size: 0.85rem;
   font-weight: 500;
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
 }
 
 .bento-accion {
@@ -767,8 +816,8 @@ nav .nav-cta:hover {
   min-height: 48px;
   padding: 10px 18px 10px 20px;
   border-radius: 999px;
-  border: 2px solid var(--marino);
-  color: var(--marino);
+  border: 2px solid var(--marino-texto);
+  color: var(--marino-texto);
   font-weight: 600;
   white-space: nowrap;
   transition: background-color var(--transicion), color var(--transicion);
@@ -852,7 +901,7 @@ nav .nav-cta:hover {
 .bento-nota {
   margin-top: 20px;
   font-size: 0.9rem;
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
 }
 
 /* Pasos */
@@ -864,7 +913,7 @@ nav .nav-cta:hover {
 
 .paso {
   padding-top: 24px;
-  border-top: 1px solid var(--marino);
+  border-top: 1px solid var(--marino-texto);
 }
 
 .paso-numero {
@@ -873,7 +922,7 @@ nav .nav-cta:hover {
   font-style: italic;
   font-size: 4.5rem;
   line-height: 0.9;
-  color: var(--teal);
+  color: var(--acento-texto);
   margin-bottom: 20px;
 }
 
@@ -883,7 +932,7 @@ nav .nav-cta:hover {
 
 .paso p {
   margin-top: 8px;
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
   max-width: 36ch;
 }
 
@@ -911,11 +960,11 @@ nav .nav-cta:hover {
 }
 
 .ficha p {
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
 }
 
 .ficha strong {
-  color: var(--tinta);
+  color: var(--texto);
   font-weight: 600;
 }
 
@@ -1020,7 +1069,7 @@ nav .nav-cta:hover {
   font-weight: 600;
   font-size: 1.1rem;
   line-height: 1.4;
-  color: var(--tinta);
+  color: var(--texto);
 }
 
 .item-faq summary::-webkit-details-marker {
@@ -1034,7 +1083,7 @@ nav .nav-cta:hover {
   height: 32px;
   border-radius: 50%;
   background-color: var(--tinte);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b6e65' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E");
+  background-image: var(--icono-mas);
   background-repeat: no-repeat;
   background-position: center;
   background-size: 18px;
@@ -1051,7 +1100,7 @@ nav .nav-cta:hover {
 
 .item-faq p {
   padding: 0 4px 24px;
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
   max-width: 62ch;
 }
 
@@ -1067,7 +1116,7 @@ nav .nav-cta:hover {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  background-color: var(--blanco);
+  background-color: var(--superficie);
   border: 1px solid var(--borde);
   border-radius: var(--radio-lg);
   padding: 32px;
@@ -1088,7 +1137,7 @@ nav .nav-cta:hover {
 .info-ubicacion dt {
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--teal);
+  color: var(--acento-texto);
 }
 
 .info-ubicacion .btn {
@@ -1102,7 +1151,7 @@ nav .nav-cta:hover {
   border-radius: var(--radio-lg);
   overflow: hidden;
   border: 1px solid var(--borde);
-  background-color: var(--blanco);
+  background-color: var(--superficie);
 }
 
 .mapa-caja iframe {
@@ -1122,22 +1171,22 @@ nav .nav-cta:hover {
   gap: 10px;
   padding: 40px 24px;
   text-align: center;
-  background-color: var(--blanco);
-  background-image: radial-gradient(60% 70% at 50% 45%, var(--tinte) 0%, var(--blanco) 75%);
+  background-color: var(--superficie);
+  background-image: radial-gradient(60% 70% at 50% 45%, var(--tinte) 0%, var(--superficie) 75%);
 }
 
 .mapa-pin {
-  color: var(--teal);
+  color: var(--acento-texto);
   margin-bottom: 4px;
 }
 
 .mapa-fachada p {
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
   max-width: 34ch;
 }
 
 .mapa-fachada p strong {
-  color: var(--tinta);
+  color: var(--texto);
   font-size: 1.05rem;
 }
 
@@ -1147,7 +1196,7 @@ nav .nav-cta:hover {
 
 /* Contacto */
 .contacto {
-  background-color: var(--blanco);
+  background-color: var(--superficie);
   border-top: 1px solid var(--borde);
 }
 
@@ -1177,7 +1226,7 @@ nav .nav-cta:hover {
 .campo-grupo label {
   font-weight: 600;
   font-size: 0.95rem;
-  color: var(--tinta);
+  color: var(--texto);
 }
 
 .formulario-cita input,
@@ -1187,21 +1236,21 @@ nav .nav-cta:hover {
   padding: 12px 16px;
   font: inherit;
   font-size: 1rem;
-  color: var(--tinta);
-  background-color: var(--blanco);
+  color: var(--texto);
+  background-color: var(--superficie);
   border: 1.5px solid var(--borde-campo);
   border-radius: var(--radio-sm);
   transition: border-color var(--transicion), box-shadow var(--transicion);
 }
 
 .formulario-cita input::placeholder {
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
 }
 
 .formulario-cita input:focus,
 .formulario-cita select:focus {
   outline: none;
-  border-color: var(--teal);
+  border-color: var(--acento-texto);
   box-shadow: 0 0 0 4px var(--anillo-foco);
 }
 
@@ -1224,7 +1273,7 @@ nav .nav-cta:hover {
   max-width: min(380px, calc(100vw - 48px));
   padding: 14px 18px;
   border-radius: var(--radio-md);
-  background-color: var(--tinta);
+  background-color: var(--banda-oscura);
   color: var(--blanco);
   font-size: 0.95rem;
   box-shadow: var(--sombra-md);
@@ -1272,7 +1321,7 @@ nav .nav-cta:hover {
 }
 
 .pie {
-  background-color: var(--tinta);
+  background-color: var(--banda-oscura);
   color: var(--texto-sobre-marino);
   padding: 40px var(--gutter);
   font-size: 0.95rem;
@@ -1404,7 +1453,7 @@ nav .nav-cta:hover {
     align-items: stretch;
     gap: 0;
     padding: 8px var(--gutter) 20px;
-    background-color: var(--blanco);
+    background-color: var(--superficie);
     border-bottom: 1px solid var(--borde);
     box-shadow: var(--sombra-md);
   }
@@ -1550,4 +1599,5 @@ nav .nav-cta:hover {
     transform: none;
   }
 }
+
 
