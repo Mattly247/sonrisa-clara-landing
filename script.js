@@ -5,47 +5,84 @@ const SERVICIOS = [
     titulo: "Limpieza Dental",
     descripcion: "Eliminación profunda de sarro y placa bacteriana con ultrasonido.",
     precio: "S/ 120",
+    prefijo: "",
+    sufijo: "",
     duracion: "45 minutos"
   },
   {
     titulo: "Ortodoncia",
     descripcion: "Brackets estéticos y alineadores invisibles personalizados.",
-    precio: "Desde S/ 180 / mes",
+    precio: "S/ 180",
+    prefijo: "Desde",
+    sufijo: "al mes",
     duracion: "Evaluación inicial de 40 min"
   },
   {
     titulo: "Blanqueamiento",
-    descripcion: "Aclara varios tonos tu sonrisa de forma segura sin sensibilidad.",
+    descripcion: "Aclara varios tonos tu sonrisa de forma segura y sin sensibilidad.",
     precio: "S/ 280",
+    prefijo: "",
+    sufijo: "",
     duracion: "1 hora"
   },
   {
     titulo: "Implantes",
     descripcion: "Recupera piezas dentales con titanio biocompatible de alta precisión.",
-    precio: "Desde S/ 1,400",
+    precio: "S/ 1,400",
+    prefijo: "Desde",
+    sufijo: "",
     duracion: "Según diagnóstico"
   }
 ];
+ 
+/* Horario publicado: lunes a sábado de 9:00 a 19:00 (hora de Lima) */
+const HORARIO = { apertura: 9, cierre: 19, diasAbiertos: [1, 2, 3, 4, 5, 6] };
+ 
+const prefiereMenosMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)");
  
 const contenedorServicios = document.getElementById("contenedor-servicios");
 const selectServicio = document.getElementById("select-servicio");
 const btnMenu = document.getElementById("btn-menu");
 const navPrincipal = document.getElementById("nav-principal");
-const modal = document.getElementById("modal-servicio");
-const btnCerrarModal = document.getElementById("btn-cerrar-modal");
-const btnElegirServicio = document.getElementById("btn-elegir-servicio");
 const formCita = document.getElementById("form-cita");
 const inputNombre = document.getElementById("input-nombre");
 const errorNombre = document.getElementById("error-nombre");
 const errorServicio = document.getElementById("error-servicio");
 const btnCitaHero = document.getElementById("btnCita");
+const btnAgenda = document.getElementById("btn-agenda");
+const estadoClinica = document.getElementById("estado-clinica");
 const toastEl = document.getElementById("toast");
+const contenedorMapa = document.getElementById("contenedor-mapa");
+const btnCargarMapa = document.getElementById("btn-cargar-mapa");
  
-const prefiereMenosMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)");
- 
-let servicioSeleccionadoActual = "";
-let ultimoElementoEnfocado = null;
 let timeoutToast = null;
+ 
+/* ---------- Utilidades ---------- */
+ 
+function crear(etiqueta, clase, texto) {
+  const elemento = document.createElement(etiqueta);
+  if (clase) elemento.className = clase;
+  if (texto) elemento.textContent = texto;
+  return elemento;
+}
+ 
+function crearIcono(id, tamano) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("width", String(tamano));
+  svg.setAttribute("height", String(tamano));
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  const uso = document.createElementNS(ns, "use");
+  uso.setAttribute("href", `#${id}`);
+  svg.appendChild(uso);
+  return svg;
+}
+ 
+function desplazarA(elemento) {
+  elemento?.scrollIntoView({ behavior: prefiereMenosMovimiento.matches ? "auto" : "smooth" });
+}
  
 function mostrarToast(mensaje) {
   if (!toastEl) return;
@@ -56,162 +93,6 @@ function mostrarToast(mensaje) {
   timeoutToast = setTimeout(() => {
     toastEl.classList.add("oculto");
   }, 4000);
-}
- 
-function renderizarServicios() {
-  if (!contenedorServicios || !selectServicio) return;
- 
-  const fragmentoTarjetas = document.createDocumentFragment();
-  const fragmentoOpciones = document.createDocumentFragment();
- 
-  SERVICIOS.forEach((servicio, indice) => {
-    const tarjeta = document.createElement("button");
-    tarjeta.type = "button";
-    tarjeta.className = "tarjeta";
-    tarjeta.dataset.indice = String(indice);
- 
-    const titulo = document.createElement("h3");
-    titulo.textContent = servicio.titulo;
- 
-    const descripcion = document.createElement("p");
-    descripcion.textContent = servicio.descripcion;
- 
-    const verMas = document.createElement("span");
-    verMas.className = "ver-mas";
-    verMas.textContent = "Ver precio y duración";
- 
-    tarjeta.append(titulo, descripcion, verMas);
-    fragmentoTarjetas.appendChild(tarjeta);
- 
-    const opcion = document.createElement("option");
-    opcion.value = servicio.titulo;
-    opcion.textContent = servicio.titulo;
-    fragmentoOpciones.appendChild(opcion);
-  });
- 
-  contenedorServicios.replaceChildren(fragmentoTarjetas);
-  selectServicio.appendChild(fragmentoOpciones);
-}
- 
-renderizarServicios();
- 
-function cerrarMenuMovil() {
-  if (!navPrincipal || !btnMenu) return;
-  navPrincipal.classList.remove("activo");
-  btnMenu.setAttribute("aria-expanded", "false");
-}
- 
-if (btnMenu && navPrincipal) {
-  btnMenu.addEventListener("click", () => {
-    const estaAbierto = navPrincipal.classList.toggle("activo");
-    btnMenu.setAttribute("aria-expanded", String(estaAbierto));
-  });
- 
-  navPrincipal.querySelectorAll("a").forEach((enlace) => {
-    enlace.addEventListener("click", cerrarMenuMovil);
-  });
-}
- 
-function abrirModal(indice, disparador) {
-  if (!modal || !btnCerrarModal) return;
- 
-  const idx = Number(indice);
-  const servicio = SERVICIOS[idx];
-  if (!servicio) return;
- 
-  ultimoElementoEnfocado = disparador;
-  servicioSeleccionadoActual = servicio.titulo;
- 
-  const modalTitulo = document.getElementById("modal-titulo");
-  const modalDescripcion = document.getElementById("modal-descripcion");
-  const modalPrecio = document.getElementById("modal-precio");
-  const modalDuracion = document.getElementById("modal-duracion");
- 
-  if (modalTitulo) modalTitulo.textContent = servicio.titulo;
-  if (modalDescripcion) modalDescripcion.textContent = servicio.descripcion;
-  if (modalPrecio) modalPrecio.textContent = servicio.precio;
-  if (modalDuracion) modalDuracion.textContent = servicio.duracion;
- 
-  modal.classList.remove("oculto");
-  modal.setAttribute("aria-hidden", "false");
-  btnCerrarModal.focus();
-}
- 
-function cerrarModal() {
-  if (!modal) return;
-  modal.classList.add("oculto");
-  modal.setAttribute("aria-hidden", "true");
- 
-  if (ultimoElementoEnfocado && typeof ultimoElementoEnfocado.focus === "function") {
-    ultimoElementoEnfocado.focus();
-    ultimoElementoEnfocado = null;
-  }
-}
- 
-if (contenedorServicios) {
-  contenedorServicios.addEventListener("click", (evento) => {
-    const tarjeta = evento.target.closest(".tarjeta");
-    if (!tarjeta) return;
-    abrirModal(tarjeta.dataset.indice, tarjeta);
-  });
-}
- 
-if (btnCerrarModal) {
-  btnCerrarModal.addEventListener("click", cerrarModal);
-}
- 
-if (modal) {
-  modal.addEventListener("click", (evento) => {
-    if (evento.target === modal) {
-      cerrarModal();
-    }
-  });
-}
- 
-function atraparFocoEnModal(evento) {
-  if (evento.key !== "Tab" || !modal || modal.classList.contains("oculto")) return;
- 
-  const enfocables = modal.querySelectorAll("button:not([disabled])");
-  if (enfocables.length === 0) return;
- 
-  const primero = enfocables[0];
-  const ultimo = enfocables[enfocables.length - 1];
-  const dentroDelModal = modal.contains(document.activeElement);
- 
-  if (evento.shiftKey && (document.activeElement === primero || !dentroDelModal)) {
-    evento.preventDefault();
-    ultimo.focus();
-  } else if (!evento.shiftKey && (document.activeElement === ultimo || !dentroDelModal)) {
-    evento.preventDefault();
-    primero.focus();
-  }
-}
- 
-document.addEventListener("keydown", (evento) => {
-  atraparFocoEnModal(evento);
- 
-  if (evento.key === "Escape") {
-    if (modal && !modal.classList.contains("oculto")) {
-      cerrarModal();
-    } else if (navPrincipal && navPrincipal.classList.contains("activo")) {
-      cerrarMenuMovil();
-      btnMenu?.focus();
-    }
-  }
-});
- 
-if (btnElegirServicio) {
-  btnElegirServicio.addEventListener("click", () => {
-    if (servicioSeleccionadoActual && selectServicio) {
-      selectServicio.value = servicioSeleccionadoActual;
-      limpiarError(selectServicio, errorServicio);
-    }
-    cerrarModal();
-    document.getElementById("contacto")?.scrollIntoView({
-      behavior: prefiereMenosMovimiento.matches ? "auto" : "smooth"
-    });
-    inputNombre?.focus({ preventScroll: true });
-  });
 }
  
 function abrirWhatsApp(mensaje) {
@@ -227,97 +108,277 @@ function abrirWhatsApp(mensaje) {
   mostrarToast("Abriendo WhatsApp…");
 }
  
+/* ---------- Servicios en bento ---------- */
+ 
+function renderizarServicios() {
+  const tarjetas = document.createDocumentFragment();
+  const opciones = document.createDocumentFragment();
+ 
+  SERVICIOS.forEach((servicio, indice) => {
+    const item = crear("article", `bento-item bento-${indice + 1} revelar`);
+ 
+    const cabecera = crear("div", "bento-cabecera");
+    cabecera.append(crear("h3", "", servicio.titulo), crear("p", "bento-duracion", servicio.duracion));
+ 
+    const precio = crear("p", "bento-precio");
+    if (servicio.prefijo) precio.appendChild(crear("span", "precio-prefijo", servicio.prefijo));
+    precio.appendChild(crear("span", "precio-monto", servicio.precio));
+    if (servicio.sufijo) precio.appendChild(crear("span", "precio-sufijo", servicio.sufijo));
+ 
+    const accion = crear("button", "bento-accion");
+    accion.type = "button";
+    accion.dataset.indice = String(indice);
+    accion.append(crear("span", "", "Reservar"), crear("span", "sr-only", ` ${servicio.titulo}`), crearIcono("icono-flecha", 20));
+ 
+    const pie = crear("div", "bento-pie");
+    pie.append(precio, accion);
+ 
+    item.append(cabecera, crear("p", "bento-descripcion", servicio.descripcion), pie);
+    tarjetas.appendChild(item);
+ 
+    const opcion = crear("option", "", servicio.titulo);
+    opcion.value = servicio.titulo;
+    opciones.appendChild(opcion);
+  });
+ 
+  contenedorServicios?.replaceChildren(tarjetas);
+  selectServicio?.appendChild(opciones);
+}
+ 
+renderizarServicios();
+ 
+contenedorServicios?.addEventListener("click", (evento) => {
+  const boton = evento.target.closest("button[data-indice]");
+  if (!boton) return;
+  const servicio = SERVICIOS[Number(boton.dataset.indice)];
+  if (!servicio || !selectServicio) return;
+ 
+  selectServicio.value = servicio.titulo;
+  limpiarError(selectServicio, errorServicio);
+  desplazarA(document.getElementById("contacto"));
+  inputNombre?.focus({ preventScroll: true });
+  mostrarToast(`${servicio.titulo} seleccionado. Escribe tu nombre para reservar.`);
+});
+ 
+/* ---------- Estado de la clínica según el horario publicado ---------- */
+ 
+function horaEnLima() {
+  const partes = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Lima",
+    weekday: "short",
+    hour: "numeric",
+    hourCycle: "h23"
+  }).formatToParts(new Date());
+  const dias = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+  const dia = dias[partes.find((p) => p.type === "weekday")?.value];
+  const hora = Number(partes.find((p) => p.type === "hour")?.value);
+  return { dia, hora };
+}
+ 
+function actualizarEstado() {
+  if (!estadoClinica) return;
+  let ahora;
+  try {
+    ahora = horaEnLima();
+  } catch {
+    return;
+  }
+  if (ahora.dia === undefined || Number.isNaN(ahora.hora)) return;
+ 
+  const abreHoy = HORARIO.diasAbiertos.includes(ahora.dia);
+  const abierto = abreHoy && ahora.hora >= HORARIO.apertura && ahora.hora < HORARIO.cierre;
+  let texto;
+ 
+  if (abierto) {
+    texto = "Abierto ahora · atendemos hasta las 7:00 p. m.";
+  } else if (abreHoy && ahora.hora < HORARIO.apertura) {
+    texto = "Cerrado ahora · abrimos hoy a las 9:00 a. m.";
+  } else if (ahora.dia === 6 || ahora.dia === 0) {
+    texto = "Cerrado ahora · abrimos el lunes a las 9:00 a. m.";
+  } else {
+    texto = "Cerrado ahora · abrimos mañana a las 9:00 a. m.";
+  }
+ 
+  estadoClinica.textContent = texto;
+  estadoClinica.classList.toggle("estado-abierto", abierto);
+  estadoClinica.classList.toggle("estado-cerrado", !abierto);
+}
+ 
+actualizarEstado();
+ 
+btnAgenda?.addEventListener("click", () => {
+  abrirWhatsApp("Hola, quisiera agendar una evaluación en Clínica Dental Sonrisa Clara (San Isidro).");
+});
+ 
+btnCitaHero?.addEventListener("click", () => {
+  abrirWhatsApp("Hola, quisiera agendar una cita en Clínica Dental Sonrisa Clara.");
+});
+ 
+/* ---------- Menú móvil ---------- */
+ 
+function cerrarMenuMovil() {
+  if (!navPrincipal || !btnMenu) return;
+  navPrincipal.classList.remove("activo");
+  btnMenu.setAttribute("aria-expanded", "false");
+  btnMenu.setAttribute("aria-label", "Abrir menú de navegación");
+}
+ 
+if (btnMenu && navPrincipal) {
+  btnMenu.addEventListener("click", () => {
+    const estaAbierto = navPrincipal.classList.toggle("activo");
+    btnMenu.setAttribute("aria-expanded", String(estaAbierto));
+    btnMenu.setAttribute("aria-label", estaAbierto ? "Cerrar menú de navegación" : "Abrir menú de navegación");
+  });
+ 
+  navPrincipal.querySelectorAll("a").forEach((enlace) => {
+    enlace.addEventListener("click", cerrarMenuMovil);
+  });
+}
+ 
+document.addEventListener("keydown", (evento) => {
+  if (evento.key === "Escape" && navPrincipal?.classList.contains("activo")) {
+    cerrarMenuMovil();
+    btnMenu?.focus();
+  }
+});
+ 
+/* ---------- Formulario ---------- */
+ 
 function marcarError(campo, elementoError, mensaje) {
   if (!campo) return;
   campo.classList.add("invalido");
   campo.setAttribute("aria-invalid", "true");
-  if (elementoError) {
-    elementoError.textContent = mensaje;
-  }
+  if (elementoError) elementoError.textContent = mensaje;
 }
  
 function limpiarError(campo, elementoError) {
   if (!campo) return;
   campo.classList.remove("invalido");
   campo.removeAttribute("aria-invalid");
-  if (elementoError) {
-    elementoError.textContent = "";
+  if (elementoError) elementoError.textContent = "";
+}
+ 
+inputNombre?.addEventListener("input", () => {
+  if (inputNombre.value.trim()) limpiarError(inputNombre, errorNombre);
+});
+ 
+selectServicio?.addEventListener("change", () => {
+  if (selectServicio.value) limpiarError(selectServicio, errorServicio);
+});
+ 
+formCita?.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+ 
+  const nombre = inputNombre ? inputNombre.value.replace(/\s+/g, " ").trim().slice(0, 80) : "";
+  const servicio = selectServicio ? selectServicio.value : "";
+  const servicioValido = SERVICIOS.some((item) => item.titulo === servicio);
+  const nombreValido = nombre.length >= 2;
+ 
+  if (nombreValido) {
+    limpiarError(inputNombre, errorNombre);
+  } else {
+    marcarError(inputNombre, errorNombre, "Escribe tu nombre (al menos 2 letras).");
   }
-}
  
-if (inputNombre) {
-  inputNombre.addEventListener("input", () => {
-    if (inputNombre.value.trim()) {
-      limpiarError(inputNombre, errorNombre);
-    }
+  if (servicioValido) {
+    limpiarError(selectServicio, errorServicio);
+  } else {
+    marcarError(selectServicio, errorServicio, "Elige un tratamiento de la lista.");
+  }
+ 
+  if (!nombreValido) {
+    inputNombre?.focus();
+    return;
+  }
+  if (!servicioValido) {
+    selectServicio?.focus();
+    return;
+  }
+ 
+  abrirWhatsApp(`Hola, soy ${nombre} y quisiera agendar una cita para ${servicio} en Clínica Dental Sonrisa Clara.`);
+});
+ 
+/* ---------- Mapa bajo demanda ---------- */
+ 
+btnCargarMapa?.addEventListener("click", () => {
+  if (!contenedorMapa) return;
+  const iframe = document.createElement("iframe");
+  iframe.src = "https://www.google.com/maps?q=Av.+Javier+Prado+Este,+San+Isidro,+Lima&output=embed";
+  iframe.title = "Mapa de ubicación de Clínica Dental Sonrisa Clara en San Isidro, Lima";
+  iframe.loading = "lazy";
+  iframe.referrerPolicy = "strict-origin-when-cross-origin";
+  iframe.allowFullscreen = true;
+  contenedorMapa.replaceChildren(iframe);
+});
+ 
+/* ---------- Aparición suave al hacer scroll ----------
+   El contenido es visible por defecto: solo se oculta si este script
+   corre, el navegador soporta IntersectionObserver y la persona no pidió
+   reducir el movimiento. Los elementos que ya están en pantalla no se ocultan. */
+ 
+function activarRevelado() {
+  if (prefiereMenosMovimiento.matches || !("IntersectionObserver" in window)) return;
+ 
+  const elementos = Array.from(document.querySelectorAll(".revelar"));
+  const alturaVisible = window.innerHeight;
+  const pendientes = elementos.filter((el) => el.getBoundingClientRect().top > alturaVisible * 0.92);
+  if (pendientes.length === 0) return;
+ 
+  const observador = new IntersectionObserver(
+    (entradas) => {
+      entradas.forEach((entrada) => {
+        if (!entrada.isIntersecting) return;
+        entrada.target.classList.remove("revelar-pendiente");
+        observador.unobserve(entrada.target);
+      });
+    },
+    { rootMargin: "0px 0px -8% 0px", threshold: 0.12 }
+  );
+ 
+  pendientes.forEach((el) => {
+    el.classList.add("revelar-pendiente");
+    observador.observe(el);
   });
-}
  
-if (selectServicio) {
-  selectServicio.addEventListener("change", () => {
-    if (selectServicio.value) {
-      limpiarError(selectServicio, errorServicio);
-    }
-  });
-}
- 
-if (btnCitaHero) {
-  btnCitaHero.addEventListener("click", () => {
-    abrirWhatsApp("Hola, quisiera agendar una cita en Clínica Dental Sonrisa Clara.");
-  });
-}
- 
-if (formCita) {
-  formCita.addEventListener("submit", (evento) => {
-    evento.preventDefault();
- 
-    const nombre = inputNombre
-      ? inputNombre.value.replace(/\s+/g, " ").trim().slice(0, 80)
-      : "";
-    const servicio = selectServicio ? selectServicio.value : "";
-    const servicioValido = SERVICIOS.some((item) => item.titulo === servicio);
-    let esValido = true;
- 
-    if (!nombre || nombre.length < 2) {
-      marcarError(inputNombre, errorNombre, "Escribe tu nombre (al menos 2 letras).");
-      esValido = false;
-    } else {
-      limpiarError(inputNombre, errorNombre);
-    }
- 
-    if (!servicioValido) {
-      marcarError(selectServicio, errorServicio, "Elige un tratamiento de la lista.");
-      esValido = false;
-    } else {
-      limpiarError(selectServicio, errorServicio);
-    }
- 
-    if (!esValido) {
-      if ((!nombre || nombre.length < 2) && inputNombre) {
-        inputNombre.focus();
-      } else if (selectServicio) {
-        selectServicio.focus();
-      }
+  // Si un salto (por ejemplo, un enlace del menú) pasa de largo un elemento,
+  // también se muestra para que nada quede oculto por encima de la pantalla.
+  let programado = false;
+  function revisarSaltados() {
+    programado = false;
+    const restantes = document.querySelectorAll(".revelar-pendiente");
+    if (restantes.length === 0) {
+      window.removeEventListener("scroll", alHacerScroll);
       return;
     }
- 
-    const mensajePersonalizado = `Hola, soy ${nombre} y quisiera agendar una cita para ${servicio} en Clínica Dental Sonrisa Clara.`;
-    abrirWhatsApp(mensajePersonalizado);
-  });
+    restantes.forEach((el) => {
+      if (el.getBoundingClientRect().top < window.innerHeight) {
+        el.classList.remove("revelar-pendiente");
+        observador.unobserve(el);
+      }
+    });
+  }
+  function alHacerScroll() {
+    if (programado) return;
+    programado = true;
+    requestAnimationFrame(revisarSaltados);
+  }
+  window.addEventListener("scroll", alHacerScroll, { passive: true });
 }
  
-const contenedorMapa = document.getElementById("contenedor-mapa");
-const btnCargarMapa = document.getElementById("btn-cargar-mapa");
+activarRevelado();
  
-if (contenedorMapa && btnCargarMapa) {
-  btnCargarMapa.addEventListener("click", () => {
-    const iframe = document.createElement("iframe");
-    iframe.src = "https://www.google.com/maps?q=Av.+Javier+Prado+Este,+San+Isidro,+Lima&output=embed";
-    iframe.title = "Mapa de ubicación de Clínica Dental Sonrisa Clara en San Isidro, Lima";
-    iframe.loading = "lazy";
-    iframe.referrerPolicy = "strict-origin-when-cross-origin";
-    iframe.allowFullscreen = true;
-    contenedorMapa.replaceChildren(iframe);
-  });
+/* ---------- Botón flotante: se oculta mientras el hero está en pantalla ----------
+   El hero ya tiene sus propios botones de WhatsApp; así el flotante no los tapa. */
+ 
+const btnFlotante = document.querySelector(".btn-whatsapp-flotante");
+const hero = document.getElementById("inicio");
+ 
+if (btnFlotante && hero && "IntersectionObserver" in window) {
+  new IntersectionObserver(
+    ([entrada]) => {
+      btnFlotante.classList.toggle("flotante-oculto", entrada.isIntersecting);
+    },
+    { threshold: 0.15 }
+  ).observe(hero);
 }
  
