@@ -54,6 +54,25 @@ En el código: el contenido dinámico se escribe con `textContent` (sin `innerHT
 - Textos alternativos descriptivos en todas las fotos.
 - Soporte para `prefers-reduced-motion`.
 
+## Decisiones técnicas
+
+| Decisión | Por qué |
+|---|---|
+| HTML, CSS y JS sin frameworks | Una landing no necesita un framework: menos peso, carga más rápida y nada que actualizar. |
+| CSP sin scripts ni estilos en línea | Si alguien lograra inyectar código, el navegador no lo ejecutaría. Por eso todo el JS vive en archivos propios. |
+| Contenido dinámico con `textContent` | Evita que un texto se interprete como HTML (XSS). |
+| Mapa con patrón fachada | El iframe de Google pesa y pone cookies de terceros; solo se carga si la persona lo pide. |
+| `theme.js` en el `<head>` | Aplica el tema antes de pintar la página, para que no parpadee en blanco al usar el modo oscuro. |
+| Fuentes y fotos autohospedadas | Sin peticiones a terceros al cargar: más rápido, más privado y compatible con la CSP. |
+| Sin banner de cookies | El sitio no usa cookies propias ni analítica; un banner sin nada que aceptar sería engañoso. |
+| `noindex` | La clínica es ficticia: no debe aparecer en buscadores como si existiera. |
+
+## Cómo se construyó
+
+- **Proceso iterativo con Git:** el historial de commits muestra cada etapa, desde la primera versión hasta el modo oscuro y el aviso de privacidad.
+- **Auditorías de calidad:** revisé accesibilidad, rendimiento, diseño responsive y seguridad en varias rondas, y corregí cada hallazgo (por ejemplo, un `_headers` vacío y un commit que había borrado la carga del mapa).
+- **IA como herramienta, con revisión propia:** usé asistentes de IA para acelerar el trabajo. Cada cambio pasó por mi revisión, pruebas en el navegador y verificación de seguridad antes de subirlo.
+
 ## Estructura
 
 ```
