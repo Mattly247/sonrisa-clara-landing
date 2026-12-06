@@ -1,7 +1,9 @@
 const TELEFONO_WHATSAPP = "51933784849";
 
-/* Los mensajes llegan al WhatsApp del autor de la demo: el prefijo indica su origen */
-const PREFIJO_DEMO = "[Demo Sonrisa Clara] ";
+/* Los mensajes llegan al WhatsApp del autor de la demo (Mathias Lazo, desarrollo web).
+   Cada demo usa su propio nombre en el mensaje para saber desde cuál escriben. */
+const NOMBRE_DEMO = "«Sonrisa Clara» (landing para una clínica dental)";
+const MENSAJE_GENERAL = `Hola Mathias, vi tu demo ${NOMBRE_DEMO} y me gustaría saber más sobre tus servicios de desarrollo web.`;
 
 const SERVICIOS = [
   {
@@ -99,7 +101,7 @@ function mostrarToast(mensaje) {
 }
 
 function abrirWhatsApp(mensaje) {
-  const url = `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(PREFIJO_DEMO + mensaje)}`;
+  const url = `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
   const ventana = window.open(url, "_blank");
 
   if (!ventana) {
@@ -210,11 +212,11 @@ function actualizarEstado() {
 actualizarEstado();
 
 btnAgenda?.addEventListener("click", () => {
-  abrirWhatsApp("Hola, quisiera agendar una evaluación en Clínica Dental Sonrisa Clara (San Isidro).");
+  abrirWhatsApp(MENSAJE_GENERAL);
 });
 
 btnCitaHero?.addEventListener("click", () => {
-  abrirWhatsApp("Hola, quisiera agendar una cita en Clínica Dental Sonrisa Clara.");
+  abrirWhatsApp(MENSAJE_GENERAL);
 });
 
 /* ---------- Menú móvil ---------- */
@@ -298,7 +300,7 @@ formCita?.addEventListener("submit", (evento) => {
     return;
   }
 
-  abrirWhatsApp(`Hola, soy ${nombre} y quisiera agendar una cita para ${servicio} en Clínica Dental Sonrisa Clara.`);
+  abrirWhatsApp(`Hola Mathias, soy ${nombre}. Probé tu demo ${NOMBRE_DEMO} con el tratamiento «${servicio}» y me gustaría saber más sobre tus servicios de desarrollo web.`);
 });
 
 /* ---------- Mapa bajo demanda ---------- */

@@ -6,7 +6,7 @@ Landing page para una clínica dental **ficticia** en San Isidro, Lima. Es un pr
 
 **Demo en vivo:** https://sonrisa-clara-landing.mathiaslazoeng.workers.dev/
 
-> La clínica, el personal y las reseñas son inventados. Los botones de WhatsApp llevan al número del autor, con el prefijo "[Demo Sonrisa Clara]" en el mensaje. Las fotos son imágenes de referencia de bancos de imágenes.
+> La clínica, el personal y las reseñas son inventados. Los botones de WhatsApp llevan al número del autor, con un mensaje que indica desde qué demo se escribe. Las fotos son imágenes de referencia de bancos de imágenes.
 
 ## Qué resuelve
 
